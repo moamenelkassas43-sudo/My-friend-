@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080807">
+  <title>عهد صداقة | مؤمن القصاص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Alexandria:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- الخلفية السينمائية -->
+  <video class="bg-video" autoplay muted loop playsinline poster="assets/parchment.png">
+    <source src="https://files.catbox.moe/yxdywd.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="identity" href="#" aria-label="عهد صداقة">
+      <span class="identity-seal">M</span>
+      <span class="identity-copy"><b>عَهْدُ صَدَاقَة</b><small>A PROMISE TO REMEMBER</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="chapter" id="chapterLabel">01 / البداية</span>
+      <button class="sound-button" id="soundButton" type="button" aria-pressed="false">
+        <span class="sound-icon">♫</span><span id="soundLabel">تشغيل الصوت</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 / البداية -->
+    <section class="scene intro active" id="intro">
+      <div class="intro-halo halo-a"></div><div class="intro-halo halo-b"></div>
+      <div class="intro-content">
+        <div class="overline"><i></i> حكاية وفاء تبدأ بلمسة <i></i></div>
+        <h1>مش كل الناس <em>أصحاب</em></h1>
+        <p class="intro-quote">فيه ناس وجودها في حياتنا<br><strong>يبقى عهد ما يتنسيش.</strong></p>
+        <button class="start-button" id="startButton" type="button">
+          <span class="start-rings"></span>
+          <span class="start-symbol">✧</span>
+          <b>اضغط يا غالي</b>
+          <small>ابدأ حكاية العهد</small>
+        </button>
+        <p class="dedication">إهداء من <b>مؤمن القصاص</b> إلى كل صاحب غالي</p>
+      </div>
+      <div class="bottom-note">A MOMENT THAT MATTERS <span>✦</span></div>
+    </section>
+
+    <!-- 02 / الظرف -->
+    <section class="scene envelope-scene" id="envelopeScene">
+      <div class="section-heading">
+        <span class="eyebrow">رسالة مخصوصة ليك</span>
+        <h2>في كلام لازم يتقال...</h2>
+        <p>افتح الظرف، يمكن تلاقي فيه كلمة تستاهل تفضل معاك.</p>
+      </div>
+      <button class="envelope-button" id="envelopeButton" type="button" aria-label="افتح الظرف">
+        <span class="envelope-aura"></span>
+        <span class="envelope">
+          <span class="envelope-back"></span>
+          <span class="envelope-letter"><small>إلى صديقٍ عزيز</small><b>عهد صداقة</b><i>من القلب للقلب</i></span>
+          <span class="envelope-left"></span>
+          <span class="envelope-right"></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="wax-seal">M</span>
+        </span>
+        <span class="tap-caption">اضغط لفتح الرسالة</span>
+      </button>
+      <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+    </section>
+
+    <!-- 03 / كتابة العهد على الورقة -->
+    <section class="scene document-scene" id="documentScene">
+      <div class="section-heading compact-heading">
+        <span class="eyebrow">وثيقة العهد الأصلية</span>
+        <h2>اكتب عهدك بإيدك</h2>
+        <p>بياناتك هتظهر مباشرة على الورقة قدامك.</p>
+      </div>
+
+      <div class="document-workspace">
+        <div class="workspace-glow"></div>
+        <div class="parchment-sheet" id="parchmentSheet">
+          <img class="parchment-image" src="assets/parchment.png" alt="ورقة عهد الصداقة">
+          <div class="parchment-writing">
+            <div class="document-overline">بِسْمِ المَوَدَّةِ وَالوَفَاءِ</div>
+            <h3>مِيثَاقُ الوَفَاءِ وَالصَّدَاقَة</h3>
+            <div class="document-flourish">❧ ✦ ❧</div>
+            <p class="pledge-text">
+              أُقِرُّ أنا، صاحب هذا العهد، أن الصداقة ليست بكثرة اللقاء، بل بصدق المواقف وصفاء القلوب.
+              وأعاهد صديقي مؤمنًا أن يبقى بيننا الود والاحترام، وأن نحفظ للذكريات مكانها،
+              مهما شغلتنا الحياة أو باعدت بيننا الأيام.
+            </p>
+
+            <div class="write-field name-field">
+              <label for="friendName">اسم صاحب العهد</label>
+              <input id="friendName" maxlength="34" autocomplete="name" placeholder="اكتب اسمك هنا">
+            </div>
+
+            <div class="write-field message-field">
+              <label for="friendMessage">كلمة من قلبك لمؤمن</label>
+              <textarea id="friendMessage" maxlength="160" placeholder="اكتب رسالتك هنا..."></textarea>
+            </div>
+
+            <div class="write-field duration-field">
+              <label>مدة العهد</label>
+              <div class="duration-list">
+                <button type="button" data-duration="سنة واحدة">سنة</button>
+                <button type="button" data-duration="خمس سنوات">٥ سنين</button>
+                <button type="button" data-duration="عشر سنوات">١٠ سنين</button>
+                <button type="button" data-duration="إلى الأبد">للأبد ♾</button>
+              </div>
+              <small id="durationReply">اختار المدة اللي تليق بصداقتنا</small>
+            </div>
+
+            <div class="document-signoff">
+              <span>توقيع القلب قبل القلم</span>
+              <b>مؤمن القصاص</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="gold-button" id="continueButton" type="button">استكمال العهد <span>←</span></button>
+      <p class="helper-text">خد وقتك.. العهود الجميلة تستاهل تتكتب بهدوء.</p>
+    </section>
+
+    <!-- 04 / البصمة -->
+    <section class="scene fingerprint-scene" id="fingerprintScene">
+      <div class="section-heading">
+        <span class="eyebrow">الخطوة الأخيرة</span>
+        <h2>العهد محتاج بصمتك</h2>
+        <p>اضغط على البصمة لتوثّق اللحظة دي.</p>
+      </div>
+      <button class="fingerprint-button" id="fingerprintButton" type="button" aria-label="توثيق العهد بالبصمة">
+        <span class="scan-beam"></span>
+        <img src="https://files.catbox.moe/8vnlm3.png" crossorigin="anonymous" alt="رمز البصمة">
+        <span class="fingerprint-glow"></span>
+      </button>
+      <p class="fingerprint-status" id="fingerprintStatus">بانتظار بصمتك</p>
+      <p class="privacy-note">البصمة هنا رمز تفاعلي لتوثيق العهد، وليست تحققًا بيومتريًا.</p>
+    </section>
+
+    <!-- 05 / النتيجة -->
+    <section class="scene result-scene" id="resultScene">
+      <div class="success-mark">✦</div>
+      <span class="eyebrow">تم توثيق العهد بنجاح</span>
+      <h2>العهد بقى ذكرى <em>تتحتفظ بيها</em></h2>
+      <p class="result-description">كل ما تشوف الوثيقة دي، افتكر إن فيه حد بيتمنالك الخير وبيعتز بوجودك.</p>
+
+      <div class="certificate-frame">
+        <div class="certificate" id="certificate">
+          <img class="certificate-paper" src="assets/parchment.png" alt="">
+          <div class="certificate-content">
+            <span class="certificate-kicker">وثيقة مودة ووفاء</span>
+            <h3>عَهْدُ صَدَاقَة</h3>
+            <span class="certificate-ornament">❧ ✦ ❧</span>
+            <p>تم توثيق هذا العهد بين</p>
+            <strong id="certificateName">صديق غالي</strong>
+            <p class="certificate-body">ومؤمن القصاص، على المودة والوفاء وحفظ الود.</p>
+            <span class="message-heading">رسالة من صاحب العهد</span>
+            <div id="certificateMessage" class="certificate-message"></div>
+            <strong id="certificateDuration" class="certificate-duration"></strong>
+            <span id="certificateDate" class="certificate-date"></span>
+            <div class="certificate-stamp">
+              <img src="https://files.catbox.moe/8vnlm3.png" crossorigin="anonymous" alt="">
+              <small>موثّق بالمحبة</small>
+            </div>
+            <p class="certificate-motto">بعض الصداقات لا تنتهي بالسنوات</p>
+            <small class="certificate-author">مؤمن القصاص</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-buttons">
+        <button class="gold-button" id="saveButton" type="button">احفظ عهدنا صورة PNG <span>↓</span></button>
+        <button class="outline-button" id="restartButton" type="button">ابدأ من جديد</button>
+      </div>
+      <p class="save-feedback" id="saveFeedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">MADE WITH APPRECIATION <span>✦</span> مؤمن القصاص</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
