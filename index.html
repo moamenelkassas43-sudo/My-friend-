@@ -1,506 +1,413 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#080a09">
+    <title>عهد الصداقة | Friendship Covenant</title>
 
-    <title>عهد صداقة | مؤمن القصاص</title>
-
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@400;500;600;700&family=Badeen+Display&display=swap" rel="stylesheet">
 
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Export Image -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 
 <body>
 
-    <!-- BACKGROUND -->
-    <video class="bg-video" autoplay muted loop playsinline>
-        <source src="https://files.catbox.moe/yxdywd.mp4" type="video/mp4">
-    </video>
+    <!-- Background -->
+    <div class="background"></div>
+    <div class="background-overlay"></div>
 
-    <div class="bg-overlay"></div>
+    <!-- Snow -->
+    <div id="snow-container"></div>
 
-    <canvas id="stars"></canvas>
+    <!-- INTRO / LOGIN -->
+    <section class="screen active" id="loginScreen">
 
-    <!-- AUDIO -->
-    <button class="audio-btn" id="audioToggle" aria-label="تشغيل الصوت">
-        ♫
-    </button>
+        <div class="login-card">
 
-
-    <!-- HEADER -->
-    <header class="header">
-
-        <a class="logo" href="#">
-            <span class="logo-icon">M</span>
-
-            <span>
-                <strong>عهد صداقة</strong>
-                <small>MOAMEN ELKASSAS</small>
-            </span>
-        </a>
-
-        <div class="header-status">
-            A PROMISE OF FRIENDSHIP
-            <span></span>
-        </div>
-
-    </header>
-
-
-    <main>
-
-        <!-- =====================
-             INTRO
-        ====================== -->
-
-        <section class="scene active" id="intro">
-
-            <div class="intro-content">
-
-                <div class="eyebrow">
-                    <span></span>
-                    A SPECIAL MESSAGE FOR YOU
-                    <span></span>
-                </div>
-
-                <div class="intro-symbol">
-                    <div class="symbol-ring ring-1"></div>
-                    <div class="symbol-ring ring-2"></div>
-
-                    <div class="symbol-center">
-                        <span>م</span>
-                    </div>
-                </div>
-
-                <p class="intro-small">إلى صديقٍ يستحق البقاء</p>
-
-                <h1>
-                    بعض الصداقات<br>
-                    <span>تستحق عهدًا.</span>
-                </h1>
-
-                <p class="intro-description">
-                    مش كل الناس بتعدي في حياتنا وخلاص...
-                    في أصحاب وجودهم ذكرى، وودهم عمر،
-                    ومكانهم محفوظ مهما مرت الأيام.
-                </p>
-
-                <button class="fingerprint-start" id="start">
-
-                    <span class="start-icon">✧</span>
-
-                    <span>اضغط يا غالي</span>
-
-                    <span class="start-arrow">←</span>
-
-                </button>
-
-                <div class="intro-credit">
-                    رسالة من <strong>مؤمن القصاص</strong>
-                    إلى كل صاحب غالي عليه.
-                </div>
-
+            <div class="winter-icon">
+                <i class="fa-solid fa-snowflake"></i>
             </div>
 
-            <div class="scroll-decoration">
-                EST. WITH LOVE
-            </div>
+            <div class="small-label">FRIENDSHIP COVENANT</div>
 
-        </section>
+            <h1>عهد الصداقة</h1>
 
+            <p class="login-description">
+                بعض العهود لا تنتهي بمرور الزمن...
+                وبعض الأشخاص يستحقون أن نُجدد لهم العهد دائمًا.
+            </p>
 
-        <!-- =====================
-             ENVELOPE
-        ====================== -->
+            <div class="input-group">
+                <label>اسمك إيه؟</label>
 
-        <section class="scene" id="letterScene">
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-user"></i>
 
-            <div class="section-heading">
-
-                <span class="number">01 / THE LETTER</span>
-
-                <h2>رسالة من القلب.</h2>
-
-                <p>فيه رسالة مخصوصة ليك... افتحها.</p>
-
-            </div>
-
-            <div class="envelope-area">
-
-                <div class="envelope-glow"></div>
-
-                <div class="envelope" id="envelope">
-
-                    <div class="env-back"></div>
-
-                    <div class="letter">
-
-                        <div class="letter-top">
-                            A LETTER FOR YOU
-                        </div>
-
-                        <div class="letter-emblem">م</div>
-
-                        <h3>عهد صداقة</h3>
-
-                        <p>كلمات لا تنتهي بانتهاء الأيام</p>
-
-                        <div class="letter-line"></div>
-
-                    </div>
-
-                    <div class="env-left"></div>
-                    <div class="env-right"></div>
-                    <div class="env-bottom"></div>
-
-                    <div class="env-flap"></div>
-
-                    <div class="wax-seal">
-                        م
-                    </div>
-
-                </div>
-
-                <div class="envelope-caption">
-                    <span class="caption-dot"></span>
-                    اضغط على الظرف لفتح الرسالة
-                </div>
-
-            </div>
-
-            <div id="petals"></div>
-
-        </section>
-
-
-        <!-- =====================
-             CONTRACT
-        ====================== -->
-
-        <section class="scene" id="contractScene">
-
-            <div class="section-heading">
-
-                <span class="number">02 / THE PROMISE</span>
-
-                <h2>اكتب حكاية العهد.</h2>
-
-                <p>
-                    كل عهد جميل يبدأ بكلمة صادقة.
-                </p>
-
-            </div>
-
-
-            <div class="contract-shell">
-
-                <div class="contract-topbar">
-                    <span>FRIENDSHIP DOCUMENT</span>
-                    <span>NO. 001 — 2026</span>
-                </div>
-
-
-                <div class="contract-paper" id="contractPaper">
-
-                    <img
-                        src="https://files.catbox.moe/pbxjxi.png"
-                        class="paper-image"
-                        id="paperImage"
-                        crossorigin="anonymous"
-                        alt="ورقة عهد الصداقة"
+                    <input
+                        type="text"
+                        id="visitorName"
+                        placeholder="اكتب اسمك هنا..."
+                        autocomplete="name"
                     >
-
-                    <div class="paper-overlay">
-
-                        <div class="paper-title">
-                            <span>بِسْمِ الْوُدِّ وَالْوَفَاءِ</span>
-                            <h3>ميثاق الصداقة</h3>
-                            <div>❧ ✦ ❧</div>
-                        </div>
-
-                        <div class="paper-text">
-                            أتعهد أنا وصاحب هذا العهد أن تظل بيننا
-                            المودة والاحترام، وأن تبقى الذكريات الجميلة
-                            حاضرة مهما شغلتنا الحياة.
-                        </div>
-
-                        <div class="input-group">
-
-                            <label for="friendName">
-                                اسم صاحب العهد
-                            </label>
-
-                            <input
-                                id="friendName"
-                                type="text"
-                                maxlength="35"
-                                placeholder="اكتب اسمك هنا..."
-                                autocomplete="name"
-                            >
-
-                        </div>
-
-                        <div class="input-group">
-
-                            <label for="friendMessage">
-                                كلمة من قلبك لمؤمن
-                            </label>
-
-                            <textarea
-                                id="friendMessage"
-                                maxlength="160"
-                                placeholder="سيب لمؤمن كلمة يفتكرها..."
-                            ></textarea>
-
-                        </div>
-
-                        <div class="input-group duration-group">
-
-                            <label>مدة العهد</label>
-
-                            <div class="duration-list">
-
-                                <button data-value="سنة واحدة">
-                                    سنة
-                                </button>
-
-                                <button data-value="خمس سنوات">
-                                    ٥ سنين
-                                </button>
-
-                                <button data-value="عشر سنوات">
-                                    ١٠ سنين
-                                </button>
-
-                                <button data-value="إلى الأبد">
-                                    للأبد ∞
-                                </button>
-
-                            </div>
-
-                            <p id="durationHint">
-                                اختار المدة اللي تليق بصداقتكم.
-                            </p>
-
-                        </div>
-
-                        <div class="paper-signature">
-
-                            <span>صاحب العهد</span>
-
-                            <strong>مؤمن القصاص</strong>
-
-                        </div>
-
-                    </div>
-
                 </div>
-
-                <div class="contract-bottom">
-                    <span>YOUR WORD MATTERS</span>
-                    <span>✦</span>
-                    <span>KEEP THE PROMISE</span>
-                </div>
-
             </div>
 
-
-            <button class="main-button" id="toFingerprint">
-
-                <span>انتقل إلى توثيق العهد</span>
-
-                <span>←</span>
-
+            <button class="main-button" id="loginBtn">
+                <span>ابدأ رحلتنا</span>
+                <i class="fa-solid fa-arrow-left"></i>
             </button>
 
-            <p class="error-message" id="formError"></p>
+            <div class="login-footer">
+                الصداقة عهد يتجدد ولا ينتهي
+                <span>❄️</span>
+            </div>
 
-        </section>
+        </div>
+
+    </section>
 
 
-        <!-- =====================
-             SIGNATURE
-        ====================== -->
+    <!-- WELCOME -->
+    <section class="screen" id="welcomeScreen">
 
-        <section class="scene" id="signatureScene">
+        <div class="welcome-content">
+
+            <div class="welcome-symbol">❄️</div>
+
+            <p class="welcome-small">أهلاً وسهلاً بيك</p>
+
+            <h1 id="welcomeName">صديقي العزيز</h1>
+
+            <p class="welcome-message">
+                في وسط زحمة الأيام وتغير الظروف،
+                فيه ناس وجودها يستحق إننا نحافظ عليه.
+                والنهارده عندنا عهد جديد وذكرى حلوة.
+            </p>
+
+            <button class="main-button" id="startBtn">
+                تجديد عهد الصداقة
+                <i class="fa-solid fa-heart"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- AGREEMENT FORM -->
+    <section class="screen" id="formScreen">
+
+        <div class="form-card">
 
             <div class="section-heading">
+                <span class="section-icon">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </span>
 
-                <span class="number">03 / AUTHENTICATION</span>
+                <p>FRIENDSHIP AGREEMENT</p>
 
-                <h2>العهد محتاج بصمتك.</h2>
+                <h2>خلينا نجدد عهدنا</h2>
 
-                <p>
-                    اضغط على البصمة لتوثيق وعدك.
+                <span class="heading-line"></span>
+
+                <p class="section-description">
+                    شوية تفاصيل بسيطة علشان نوثق عهد صداقتنا.
                 </p>
-
             </div>
 
-            <div class="fingerprint-box" id="fingerprintBox">
+            <div class="form-grid">
 
-                <div class="fingerprint-circle circle-one"></div>
-                <div class="fingerprint-circle circle-two"></div>
+                <div class="field">
+                    <label>صاحب العهد الأول</label>
+                    <input type="text" value="مؤمن هشام القصاص" readonly>
+                </div>
 
-                <button id="signButton" class="sign-button">
-
-                    <img
-                        src="https://files.catbox.moe/8vnlm3.png"
-                        alt="بصمة"
+                <div class="field">
+                    <label>الصديق العزيز</label>
+                    <input
+                        type="text"
+                        id="friendName"
+                        placeholder="اسم صديقك..."
+                        required
                     >
+                </div>
 
-                    <span class="scan-line"></span>
+                <div class="field">
+                    <label>تاريخ تحرير العهد</label>
+                    <input type="date" id="agreementDate">
+                </div>
 
-                </button>
+                <div class="field">
+                    <label>تاريخ بداية العهد</label>
+                    <input type="date" id="startDate">
+                </div>
 
-                <div class="fingerprint-light"></div>
+                <div class="field full">
+                    <label>مدة تجديد العهد</label>
+
+                    <select id="duration">
+                        <option value="1">سنة واحدة</option>
+                        <option value="2">سنتان</option>
+                        <option value="3">ثلاث سنوات</option>
+                        <option value="4">أربع سنوات</option>
+                        <option value="5">خمس سنوات</option>
+                        <option value="custom">مدة مخصصة</option>
+                    </select>
+                </div>
+
+                <div class="field full hidden" id="customDurationBox">
+                    <label>حدد عدد السنوات</label>
+
+                    <input
+                        type="number"
+                        id="customDuration"
+                        min="1"
+                        max="50"
+                        placeholder="عدد السنوات"
+                    >
+                </div>
+
+                <div class="field full">
+                    <label>تاريخ انتهاء العهد</label>
+
+                    <input
+                        type="date"
+                        id="endDate"
+                        readonly
+                    >
+                </div>
 
             </div>
 
-            <div id="signStatus" class="sign-status">
-                في انتظار بصمتك...
-            </div>
-
-            <div class="sign-note">
-                البصمة هنا رمز تفاعلي لتوثيق العهد.
-            </div>
-
-        </section>
-
-
-        <!-- =====================
-             FINAL
-        ====================== -->
-
-        <section class="scene" id="finalScene">
-
-            <div class="final-heading">
-
-                <div class="success-mark">✦</div>
-
-                <span class="number">04 / FOREVER</span>
-
-                <h2>العهد اتوثّق.</h2>
+            <div class="note-box">
+                <i class="fa-regular fa-snowflake"></i>
 
                 <p>
-                    بعض الوعود تستحق أن تبقى ذكرى.
+                    العهد مش مجرد تاريخ بنكتبه،
+                    لكنه ذكرى جميلة بنقرر نحافظ عليها.
+                </p>
+            </div>
+
+            <button class="main-button" id="createBtn">
+                إنشاء وثيقة العهد
+                <i class="fa-solid fa-file-signature"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- AGREEMENT DOCUMENT -->
+    <section class="screen" id="documentScreen">
+
+        <div class="document-page">
+
+            <div class="document-decoration top-decoration">
+                ❄ ✦ ❄
+            </div>
+
+            <div class="document-header">
+
+                <div class="document-logo">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <p class="document-subtitle">
+                    وثيقة شخصية تذكارية
+                </p>
+
+                <h1>وثيقة تجديد<br>عهد الصداقة</h1>
+
+                <div class="document-divider">
+                    <span></span>
+                    ❄
+                    <span></span>
+                </div>
+
+            </div>
+
+            <div class="document-intro">
+
+                <p>إلى صديقي العزيز</p>
+
+                <h2 id="docFriendName">اسم الصديق</h2>
+
+                <p>
+                    فيه كلام ساعات بنبقى عايزين نقوله،
+                    وفيه أشخاص وجودهم في حياتنا بيكون له معنى مختلف.
                 </p>
 
             </div>
 
 
-            <div class="final-card" id="finalCard">
+            <div class="letter-content">
 
-                <div class="final-card-inner">
+                <p>
+                    عارف، يمكن الأيام بتعدي، والظروف بتتغير،
+                    وكل واحد فينا بيكون مشغول في حياته،
+                    بس فيه حاجات بتفضل ثابتة مهما حصل،
+                    ومن أهمها قيمة الناس اللي وجودها فرق معانا.
+                </p>
 
-                    <div class="final-card-top">
-                        FRIENDSHIP CERTIFICATE
-                    </div>
+                <p>
+                    أنا مش بكتب الكلام ده لمجرد تجديد عهد
+                    أو توثيق تاريخ، أنا بكتبه علشان أقولك
+                    إن صداقتنا بالنسبالي حاجة أعتز بيها،
+                    وإن وجودك في حياتي له تقديره ومكانته.
+                </p>
 
-                    <div class="final-card-symbol">م</div>
+                <p>
+                    خلينا دايمًا على عهدنا، نفضل صريحين مع بعض،
+                    نحترم بعض، ونكون سند لبعض وقت ما نحتاج.
+                    ولو الأيام شغلتنا أو المسافات بعدتنا،
+                    نفضل فاكرين إن العِشرة الحلوة عمرها ما
+                    كانت مرتبطة بكتر الكلام أو اللقاءات.
+                </p>
 
-                    <div class="final-card-title">
-                        عهد صداقة
-                    </div>
+                <p>
+                    وبمناسبة تجديد عهد صداقتنا،
+                    أتمنى إن السنين الجاية تكون مليانة خير
+                    ونجاحات وذكريات أجمل،
+                    وإننا نفضل دايمًا فاكرين إن فيه صداقة
+                    تستاهل نحافظ عليها.
+                </p>
 
-                    <div class="final-ornament">
-                        ❧ ✦ ❧
-                    </div>
+                <p class="letter-ending">
+                    صاحبك،
+                    <strong>مؤمن هشام القصاص ❤️</strong>
+                </p>
 
-                    <p class="final-intro">
-                        تم توثيق هذا العهد بين
-                    </p>
+            </div>
 
-                    <h3 id="resultName">صاحب العهد</h3>
 
-                    <p class="final-description">
-                        ومؤمن القصاص، على المودة والوفاء
-                        وحفظ الود مهما تغيرت الأيام.
-                    </p>
+            <div class="document-details">
 
-                    <div class="final-message">
+                <div>
+                    <span>تاريخ تحرير العهد</span>
+                    <strong id="docDate">---</strong>
+                </div>
 
-                        <span>رسالة الصديق</span>
+                <div>
+                    <span>بداية العهد</span>
+                    <strong id="docStart">---</strong>
+                </div>
 
-                        <p id="resultMessage"></p>
+                <div>
+                    <span>مدة التجديد</span>
+                    <strong id="docDuration">---</strong>
+                </div>
 
-                    </div>
-
-                    <div class="final-duration" id="resultDuration">
-                    </div>
-
-                    <div class="final-date" id="resultDate">
-                    </div>
-
-                    <div class="final-seal">
-
-                        <div class="seal-inner">
-                            م
-                            <small>وَفَاء</small>
-                        </div>
-
-                    </div>
-
-                    <div class="final-footer">
-
-                        <span>
-                            بعض الصداقات لا تنتهي.
-                        </span>
-
-                        <strong>مؤمن القصاص</strong>
-
-                    </div>
-
+                <div>
+                    <span>نهاية العهد</span>
+                    <strong id="docEnd">---</strong>
                 </div>
 
             </div>
 
 
-            <div class="final-actions">
+            <div class="document-signatures">
 
-                <button class="main-button" id="download">
+                <div class="signature">
+                    <span>الطرف الأول</span>
+                    <strong>مؤمن هشام القصاص</strong>
+                    <small>التوقيع</small>
+                    <div class="signature-line"></div>
+                </div>
 
-                    <span>احفظ العهد صورة PNG</span>
-
-                    <span>↓</span>
-
-                </button>
-
-                <button class="outline-button" id="restart">
-                    بداية جديدة
-                </button>
+                <div class="signature">
+                    <span>الطرف الثاني</span>
+                    <strong id="docSignature">---</strong>
+                    <small>التوقيع</small>
+                    <div class="signature-line"></div>
+                </div>
 
             </div>
 
-            <p class="download-status" id="downloadStatus"></p>
 
-        </section>
+            <div class="document-footer">
+                <p>«بعض الصداقات لا تحتاج إلى وعود كثيرة، بل إلى قلوب صادقة»</p>
+                <span>تم تحرير هذه الوثيقة لتكون ذكرى جميلة بين صديقين.</span>
+            </div>
 
-    </main>
+            <div class="document-decoration bottom-decoration">
+                ❄ ✦ ❄
+            </div>
 
-
-    <footer class="footer">
-
-        <span>MADE WITH APPRECIATION</span>
-
-        <span>✦</span>
-
-        <strong>MOAMEN ELKASSAS</strong>
-
-    </footer>
+        </div>
 
 
-    <!-- IMAGE EXPORT -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <!-- APPROVAL -->
+        <div class="approval-card">
 
-    <script src="app.js"></script>
+            <h3>تأكيد تجديد العهد</h3>
+
+            <p>
+                قبل استخراج الوثيقة، لازم الطرفين يوافقوا على تجديد العهد.
+            </p>
+
+            <label class="approval-option">
+                <input type="checkbox" id="firstApproval">
+                <span>أوافق أنا مؤمن هشام القصاص على تجديد العهد.</span>
+            </label>
+
+            <label class="approval-option">
+                <input type="checkbox" id="secondApproval">
+                <span id="secondApprovalText">
+                    أوافق أنا الطرف الثاني على تجديد العهد.
+                </span>
+            </label>
+
+            <button class="main-button" id="approveBtn">
+                تأكيد الموافقة
+                <i class="fa-solid fa-check-circle"></i>
+            </button>
+
+            <p id="approvalStatus" class="approval-status"></p>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+        <div class="document-actions hidden" id="documentActions">
+
+            <button class="action-button download-btn" id="downloadBtn">
+                <i class="fa-solid fa-image"></i>
+                حفظ الوثيقة PNG
+            </button>
+
+            <button class="action-button print-btn" id="printBtn">
+                <i class="fa-solid fa-print"></i>
+                طباعة الوثيقة
+            </button>
+
+            <button class="action-button restart-btn" id="restartBtn">
+                <i class="fa-solid fa-rotate-right"></i>
+                عهد جديد
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
 
 </body>
-
-    </html>
+                    </html>
