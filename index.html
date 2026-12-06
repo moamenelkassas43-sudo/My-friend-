@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#101713">
+    <meta name="theme-color" content="#080a09">
 
     <title>عهد صداقة | مؤمن القصاص</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -20,41 +20,35 @@
 <body>
 
     <!-- BACKGROUND -->
-    <video class="background-video" autoplay muted loop playsinline>
+    <video class="bg-video" autoplay muted loop playsinline>
         <source src="https://files.catbox.moe/yxdywd.mp4" type="video/mp4">
     </video>
 
-    <div class="background-overlay"></div>
+    <div class="bg-overlay"></div>
 
-    <canvas id="particles"></canvas>
+    <canvas id="stars"></canvas>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
+    <!-- AUDIO -->
+    <button class="audio-btn" id="audioToggle" aria-label="تشغيل الصوت">
+        ♫
+    </button>
 
-        <div class="brand">
 
-            <div class="brand-logo">M</div>
+    <!-- HEADER -->
+    <header class="header">
 
-            <div>
-                <h3>عهد صداقة</h3>
-                <span>MOAMEN ELKASSAS</span>
-            </div>
+        <a class="logo" href="#">
+            <span class="logo-icon">M</span>
 
-        </div>
+            <span>
+                <strong>عهد صداقة</strong>
+                <small>MOAMEN ELKASSAS</small>
+            </span>
+        </a>
 
-        <div class="nav-right">
-
-            <div class="progress-info">
-                <span id="stepNumber">01</span>
-                <span class="progress-divider">/</span>
-                <span>05</span>
-            </div>
-
-            <button class="sound-toggle" id="soundButton">
-                <span id="soundIcon">♫</span>
-                <span id="soundText">الصوت</span>
-            </button>
-
+        <div class="header-status">
+            A PROMISE OF FRIENDSHIP
+            <span></span>
         </div>
 
     </header>
@@ -62,201 +56,198 @@
 
     <main>
 
-        <!-- =========================
-             HERO
-        ========================== -->
+        <!-- =====================
+             INTRO
+        ====================== -->
 
-        <section class="screen active" id="hero">
+        <section class="scene active" id="intro">
 
-            <div class="hero-container">
+            <div class="intro-content">
 
-                <div class="hero-badge">
-                    <span class="badge-dot"></span>
-                    A PROMISE TO REMEMBER
+                <div class="eyebrow">
+                    <span></span>
+                    A SPECIAL MESSAGE FOR YOU
+                    <span></span>
                 </div>
+
+                <div class="intro-symbol">
+                    <div class="symbol-ring ring-1"></div>
+                    <div class="symbol-ring ring-2"></div>
+
+                    <div class="symbol-center">
+                        <span>م</span>
+                    </div>
+                </div>
+
+                <p class="intro-small">إلى صديقٍ يستحق البقاء</p>
 
                 <h1>
                     بعض الصداقات<br>
-                    <span>عهد لا ينتهي.</span>
+                    <span>تستحق عهدًا.</span>
                 </h1>
 
-                <p class="hero-description">
-                    مش مجرد رسالة عابرة...
-                    دي مساحة صغيرة بنجدد فيها الود،
-                    ونوثّق فيها ذكرى تستاهل تفضل.
+                <p class="intro-description">
+                    مش كل الناس بتعدي في حياتنا وخلاص...
+                    في أصحاب وجودهم ذكرى، وودهم عمر،
+                    ومكانهم محفوظ مهما مرت الأيام.
                 </p>
 
-                <button class="primary-button" id="startButton">
+                <button class="fingerprint-start" id="start">
 
-                    <span>ابدأ حكاية العهد</span>
+                    <span class="start-icon">✧</span>
 
-                    <span class="button-arrow">←</span>
+                    <span>اضغط يا غالي</span>
+
+                    <span class="start-arrow">←</span>
 
                 </button>
 
-                <div class="hero-footer">
-
-                    <span>إهداء من</span>
-                    <strong>مؤمن القصاص</strong>
-
-                    <span class="footer-separator">•</span>
-
-                    <span>إلى كل صاحب غالي</span>
-
+                <div class="intro-credit">
+                    رسالة من <strong>مؤمن القصاص</strong>
+                    إلى كل صاحب غالي عليه.
                 </div>
 
             </div>
 
-            <div class="hero-decoration">
-
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-
-                <div class="floating-card">
-                    <span>✦</span>
-                    <p>الوفاء<br>اختيار يتجدد</p>
-                </div>
-
+            <div class="scroll-decoration">
+                EST. WITH LOVE
             </div>
 
         </section>
 
 
-        <!-- =========================
+        <!-- =====================
              ENVELOPE
-        ========================== -->
+        ====================== -->
 
-        <section class="screen" id="envelopeScreen">
+        <section class="scene" id="letterScene">
 
-            <div class="section-intro">
+            <div class="section-heading">
 
-                <span class="section-tag">02 — THE LETTER</span>
+                <span class="number">01 / THE LETTER</span>
 
-                <h2>رسالة مخصوصة ليك.</h2>
+                <h2>رسالة من القلب.</h2>
 
-                <p>
-                    فيه كلام مش بيتقال كل يوم...
-                    افتح رسالتك واكتشف الحكاية.
-                </p>
+                <p>فيه رسالة مخصوصة ليك... افتحها.</p>
 
             </div>
 
-            <div class="envelope-wrapper" id="envelopeButton">
+            <div class="envelope-area">
 
-                <div class="envelope-shadow"></div>
+                <div class="envelope-glow"></div>
 
-                <div class="envelope">
+                <div class="envelope" id="envelope">
 
-                    <div class="envelope-back"></div>
+                    <div class="env-back"></div>
 
-                    <div class="letter-inside">
+                    <div class="letter">
 
-                        <span>TO MY DEAR FRIEND</span>
+                        <div class="letter-top">
+                            A LETTER FOR YOU
+                        </div>
+
+                        <div class="letter-emblem">م</div>
 
                         <h3>عهد صداقة</h3>
 
-                        <p>من القلب للقلب</p>
+                        <p>كلمات لا تنتهي بانتهاء الأيام</p>
+
+                        <div class="letter-line"></div>
 
                     </div>
 
-                    <div class="envelope-left"></div>
-                    <div class="envelope-right"></div>
-                    <div class="envelope-bottom"></div>
+                    <div class="env-left"></div>
+                    <div class="env-right"></div>
+                    <div class="env-bottom"></div>
 
-                    <div class="envelope-flap"></div>
+                    <div class="env-flap"></div>
 
-                    <div class="envelope-seal">
-                        M
+                    <div class="wax-seal">
+                        م
                     </div>
 
                 </div>
 
-                <p class="envelope-hint">
-                    اضغط لفتح الرسالة
-                </p>
+                <div class="envelope-caption">
+                    <span class="caption-dot"></span>
+                    اضغط على الظرف لفتح الرسالة
+                </div>
 
             </div>
 
-            <div class="petal-container" id="petals"></div>
+            <div id="petals"></div>
 
         </section>
 
 
-        <!-- =========================
-             DOCUMENT
-        ========================== -->
+        <!-- =====================
+             CONTRACT
+        ====================== -->
 
-        <section class="screen" id="documentScreen">
+        <section class="scene" id="contractScene">
 
-            <div class="section-intro">
+            <div class="section-heading">
 
-                <span class="section-tag">03 — YOUR PROMISE</span>
+                <span class="number">02 / THE PROMISE</span>
 
-                <h2>اكتب عهدك.</h2>
+                <h2>اكتب حكاية العهد.</h2>
 
                 <p>
-                    خلي الكلمات دي ذكرى مكتوبة
-                    مش مجرد كلام بيتنسي.
+                    كل عهد جميل يبدأ بكلمة صادقة.
                 </p>
 
             </div>
 
 
-            <div class="document-container">
+            <div class="contract-shell">
 
-                <div class="paper" id="paper">
+                <div class="contract-topbar">
+                    <span>FRIENDSHIP DOCUMENT</span>
+                    <span>NO. 001 — 2026</span>
+                </div>
+
+
+                <div class="contract-paper" id="contractPaper">
 
                     <img
-                        class="paper-background"
-                        src="assets/parchment.png"
-                        alt="ورقة العهد"
+                        src="https://files.catbox.moe/pbxjxi.png"
+                        class="paper-image"
+                        id="paperImage"
+                        crossorigin="anonymous"
+                        alt="ورقة عهد الصداقة"
                     >
 
-                    <div class="paper-content">
+                    <div class="paper-overlay">
 
-                        <div class="paper-top">
-
-                            <span>بِسْمِ المَوَدَّةِ وَالوَفَاءِ</span>
-
-                            <h2>ميثاق الوفاء والصداقة</h2>
-
-                            <div class="paper-ornament">
-                                ❧ ✦ ❧
-                            </div>
-
+                        <div class="paper-title">
+                            <span>بِسْمِ الْوُدِّ وَالْوَفَاءِ</span>
+                            <h3>ميثاق الصداقة</h3>
+                            <div>❧ ✦ ❧</div>
                         </div>
 
+                        <div class="paper-text">
+                            أتعهد أنا وصاحب هذا العهد أن تظل بيننا
+                            المودة والاحترام، وأن تبقى الذكريات الجميلة
+                            حاضرة مهما شغلتنا الحياة.
+                        </div>
 
-                        <p class="pledge">
-
-                            أُقِرُّ أنا صاحب هذا العهد أن الصداقة
-                            ليست بكثرة اللقاء، بل بصدق المواقف
-                            وصفاء القلوب.
-
-                            وأعاهد صديقي مؤمنًا أن يبقى بيننا
-                            الود والاحترام، وأن نحفظ للذكريات
-                            مكانها مهما شغلتنا الحياة.
-
-                        </p>
-
-
-                        <div class="paper-field">
+                        <div class="input-group">
 
                             <label for="friendName">
                                 اسم صاحب العهد
                             </label>
 
                             <input
-                                type="text"
                                 id="friendName"
+                                type="text"
                                 maxlength="35"
-                                placeholder="اكتب اسمك هنا"
+                                placeholder="اكتب اسمك هنا..."
+                                autocomplete="name"
                             >
 
                         </div>
 
-
-                        <div class="paper-field">
+                        <div class="input-group">
 
                             <label for="friendMessage">
                                 كلمة من قلبك لمؤمن
@@ -264,47 +255,45 @@
 
                             <textarea
                                 id="friendMessage"
-                                maxlength="180"
-                                placeholder="اكتب رسالتك هنا..."
+                                maxlength="160"
+                                placeholder="سيب لمؤمن كلمة يفتكرها..."
                             ></textarea>
 
                         </div>
 
-
-                        <div class="paper-field">
+                        <div class="input-group duration-group">
 
                             <label>مدة العهد</label>
 
-                            <div class="duration-options">
+                            <div class="duration-list">
 
-                                <button data-duration="سنة واحدة">
+                                <button data-value="سنة واحدة">
                                     سنة
                                 </button>
 
-                                <button data-duration="خمس سنوات">
+                                <button data-value="خمس سنوات">
                                     ٥ سنين
                                 </button>
 
-                                <button data-duration="عشر سنوات">
+                                <button data-value="عشر سنوات">
                                     ١٠ سنين
                                 </button>
 
-                                <button data-duration="إلى الأبد">
+                                <button data-value="إلى الأبد">
                                     للأبد ∞
                                 </button>
 
                             </div>
 
-                            <div id="durationMessage">
-                                اختر مدة العهد
-                            </div>
+                            <p id="durationHint">
+                                اختار المدة اللي تليق بصداقتكم.
+                            </p>
 
                         </div>
 
+                        <div class="paper-signature">
 
-                        <div class="paper-signatures">
-
-                            <span>توقيع القلب</span>
+                            <span>صاحب العهد</span>
 
                             <strong>مؤمن القصاص</strong>
 
@@ -314,157 +303,157 @@
 
                 </div>
 
+                <div class="contract-bottom">
+                    <span>YOUR WORD MATTERS</span>
+                    <span>✦</span>
+                    <span>KEEP THE PROMISE</span>
+                </div>
+
             </div>
 
 
-            <button class="primary-button next-button" id="continueButton">
+            <button class="main-button" id="toFingerprint">
 
-                <span>توثيق العهد</span>
+                <span>انتقل إلى توثيق العهد</span>
 
-                <span class="button-arrow">←</span>
+                <span>←</span>
 
             </button>
+
+            <p class="error-message" id="formError"></p>
 
         </section>
 
 
-        <!-- =========================
-             FINGERPRINT
-        ========================== -->
+        <!-- =====================
+             SIGNATURE
+        ====================== -->
 
-        <section class="screen" id="fingerprintScreen">
+        <section class="scene" id="signatureScene">
 
-            <div class="section-intro">
+            <div class="section-heading">
 
-                <span class="section-tag">04 — AUTHENTICATION</span>
+                <span class="number">03 / AUTHENTICATION</span>
 
-                <h2>بصمتك هي وعدك.</h2>
+                <h2>العهد محتاج بصمتك.</h2>
 
                 <p>
-                    اضغط على البصمة لتأكيد عهد الصداقة.
+                    اضغط على البصمة لتوثيق وعدك.
                 </p>
 
             </div>
 
+            <div class="fingerprint-box" id="fingerprintBox">
 
-            <button class="fingerprint-button" id="fingerprintButton">
+                <div class="fingerprint-circle circle-one"></div>
+                <div class="fingerprint-circle circle-two"></div>
 
-                <div class="fingerprint-ripple"></div>
-
-                <img
-                    src="https://files.catbox.moe/8vnlm3.png"
-                    alt="Fingerprint"
-                >
-
-                <div class="fingerprint-scan"></div>
-
-            </button>
-
-
-            <div class="fingerprint-status" id="fingerprintStatus">
-
-                في انتظار بصمتك...
-
-            </div>
-
-            <p class="small-note">
-                البصمة رمز تفاعلي لتوثيق العهد وليست تحققًا بيومتريًا.
-            </p>
-
-        </section>
-
-
-        <!-- =========================
-             FINAL CERTIFICATE
-        ========================== -->
-
-        <section class="screen" id="resultScreen">
-
-            <div class="success-icon">✦</div>
-
-            <div class="section-intro">
-
-                <span class="section-tag">
-                    05 — FOREVER REMEMBERED
-                </span>
-
-                <h2>عهد اتكتب... وذكرى هتفضل.</h2>
-
-                <p>
-                    احتفظ بنسختك من العهد.
-                </p>
-
-            </div>
-
-
-            <div class="certificate-wrapper">
-
-                <div class="certificate" id="certificate">
+                <button id="signButton" class="sign-button">
 
                     <img
-                        class="certificate-background"
-                        src="assets/parchment.png"
-                        alt=""
+                        src="https://files.catbox.moe/8vnlm3.png"
+                        alt="بصمة"
                     >
 
-                    <div class="certificate-content">
+                    <span class="scan-line"></span>
 
-                        <span class="certificate-label">
-                            وثيقة مودة ووفاء
+                </button>
+
+                <div class="fingerprint-light"></div>
+
+            </div>
+
+            <div id="signStatus" class="sign-status">
+                في انتظار بصمتك...
+            </div>
+
+            <div class="sign-note">
+                البصمة هنا رمز تفاعلي لتوثيق العهد.
+            </div>
+
+        </section>
+
+
+        <!-- =====================
+             FINAL
+        ====================== -->
+
+        <section class="scene" id="finalScene">
+
+            <div class="final-heading">
+
+                <div class="success-mark">✦</div>
+
+                <span class="number">04 / FOREVER</span>
+
+                <h2>العهد اتوثّق.</h2>
+
+                <p>
+                    بعض الوعود تستحق أن تبقى ذكرى.
+                </p>
+
+            </div>
+
+
+            <div class="final-card" id="finalCard">
+
+                <div class="final-card-inner">
+
+                    <div class="final-card-top">
+                        FRIENDSHIP CERTIFICATE
+                    </div>
+
+                    <div class="final-card-symbol">م</div>
+
+                    <div class="final-card-title">
+                        عهد صداقة
+                    </div>
+
+                    <div class="final-ornament">
+                        ❧ ✦ ❧
+                    </div>
+
+                    <p class="final-intro">
+                        تم توثيق هذا العهد بين
+                    </p>
+
+                    <h3 id="resultName">صاحب العهد</h3>
+
+                    <p class="final-description">
+                        ومؤمن القصاص، على المودة والوفاء
+                        وحفظ الود مهما تغيرت الأيام.
+                    </p>
+
+                    <div class="final-message">
+
+                        <span>رسالة الصديق</span>
+
+                        <p id="resultMessage"></p>
+
+                    </div>
+
+                    <div class="final-duration" id="resultDuration">
+                    </div>
+
+                    <div class="final-date" id="resultDate">
+                    </div>
+
+                    <div class="final-seal">
+
+                        <div class="seal-inner">
+                            م
+                            <small>وَفَاء</small>
+                        </div>
+
+                    </div>
+
+                    <div class="final-footer">
+
+                        <span>
+                            بعض الصداقات لا تنتهي.
                         </span>
 
-                        <h2>عهد صداقة</h2>
-
-                        <div class="certificate-divider">
-                            ❧ ✦ ❧
-                        </div>
-
-                        <p>تم توثيق هذا العهد بين</p>
-
-                        <h3 id="certificateName">
-                            صديق غالي
-                        </h3>
-
-                        <p>
-                            ومؤمن القصاص، على المودة والوفاء
-                            وحفظ الود مهما مرت الأيام.
-                        </p>
-
-                        <div class="certificate-message-box">
-
-                            <span>رسالة من صاحب العهد</span>
-
-                            <p id="certificateMessage"></p>
-
-                        </div>
-
-                        <strong
-                            id="certificateDuration"
-                            class="certificate-duration"
-                        ></strong>
-
-                        <span
-                            id="certificateDate"
-                            class="certificate-date"
-                        ></span>
-
-
-                        <div class="wax-stamp">
-
-                            <span>M</span>
-
-                            <small>موثق بالمحبة</small>
-
-                        </div>
-
-
-                        <div class="certificate-bottom">
-
-                            بعض الصداقات لا تنتهي بالسنوات.
-
-                            <strong>مؤمن القصاص</strong>
-
-                        </div>
+                        <strong>مؤمن القصاص</strong>
 
                     </div>
 
@@ -473,36 +462,32 @@
             </div>
 
 
-            <div class="result-actions">
+            <div class="final-actions">
 
-                <button class="primary-button" id="saveButton">
+                <button class="main-button" id="download">
 
-                    <span>حفظ العهد صورة PNG</span>
+                    <span>احفظ العهد صورة PNG</span>
 
                     <span>↓</span>
 
                 </button>
 
-
-                <button class="secondary-button" id="restartButton">
-
-                    ابدأ من جديد
-
+                <button class="outline-button" id="restart">
+                    بداية جديدة
                 </button>
 
             </div>
 
-
-            <p id="saveMessage"></p>
+            <p class="download-status" id="downloadStatus"></p>
 
         </section>
 
     </main>
 
 
-    <footer class="site-footer">
+    <footer class="footer">
 
-        <span>CRAFTED WITH APPRECIATION</span>
+        <span>MADE WITH APPRECIATION</span>
 
         <span>✦</span>
 
@@ -511,10 +496,11 @@
     </footer>
 
 
-    <!-- EXPORT LIBRARY -->
+    <!-- IMAGE EXPORT -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <script src="app.js"></script>
 
 </body>
-              </html>
+
+    </html>
