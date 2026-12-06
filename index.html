@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عهد صداقة | مؤمن القصاص</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Alexandria:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <video class="background-video" autoplay muted loop playsinline>
+        <source src="https://files.catbox.moe/yxdywd.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+    <canvas id="particles"></canvas>
+
+    <main class="app">
+
+        <!-- شاشة البداية -->
+        <section id="intro" class="screen active">
+
+            <div class="gold-line"></div>
+
+            <p class="small-title">A PROMISE OF FRIENDSHIP</p>
+
+            <h1>عَهْدُ صَدَاقَة</h1>
+
+            <p class="intro-text">
+                مش كل الناس أصحاب..<br>
+                فيه ناس وجودها عهد.
+            </p>
+
+            <button class="finger-button" onclick="startJourney()">
+                <span>☝</span>
+                <small>اضغط يا غالي</small>
+            </button>
+
+            <div class="signature">مؤمن القصاص</div>
+
+        </section>
+
+
+        <!-- شاشة الظرف -->
+        <section id="envelope-screen" class="screen">
+
+            <div class="envelope" onclick="openLetter()">
+                <div class="envelope-back"></div>
+                <div class="envelope-paper">عهد صداقة</div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">M</div>
+            </div>
+
+            <h2>وصلتك رسالة من القلب</h2>
+            <p>اضغط على الظرف وافتح عهدنا</p>
+
+        </section>
+
+
+        <!-- شاشة الورقة -->
+        <section id="letter-screen" class="screen">
+
+            <div class="letter-container">
+
+                <img
+                    src="https://files.catbox.moe/pbxjxi.png"
+                    class="letter-image"
+                    alt="ورقة العهد">
+
+                <div class="letter-form">
+
+                    <h2>ميثاق الوفاء والصداقة</h2>
+
+                    <input id="friendName"
+                        type="text"
+                        placeholder="اكتب اسمك يا غالي">
+
+                    <textarea id="friendMessage"
+                        placeholder="اكتب كلمة لمؤمن من قلبك..."></textarea>
+
+                    <h3>مدة عهدنا ❤️</h3>
+
+                    <div class="duration-options">
+
+                        <button onclick="chooseDuration('سنة واحدة',this)">
+                            سنة
+                        </button>
+
+                        <button onclick="chooseDuration('خمس سنوات',this)">
+                            5 سنوات
+                        </button>
+
+                        <button onclick="chooseDuration('عشر سنوات',this)">
+                            10 سنوات
+                        </button>
+
+                        <button onclick="chooseDuration('إلى الأبد',this)">
+                            للأبد ♾
+                        </button>
+
+                    </div>
+
+                    <p id="durationMessage"></p>
+
+                    <button class="main-button" onclick="goToSeal()">
+                        انتقل لتوثيق العهد
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- شاشة البصمة -->
+        <section id="seal-screen" class="screen">
+
+            <h2>باقي خطوة واحدة يا غالي</h2>
+
+            <p>ضع بصمتك لتوثيق عهد الصداقة</p>
+
+            <div class="fingerprint-area" onclick="confirmSeal()">
+
+                <img
+                    src="https://files.catbox.moe/8vnlm3.png"
+                    alt="البصمة">
+
+            </div>
+
+            <p id="seal-message">اضغط على البصمة</p>
+
+        </section>
+
+
+        <!-- شاشة النتيجة -->
+        <section id="result-screen" class="screen">
+
+            <div class="success-icon">✓</div>
+
+            <h1>تم توثيق العهد</h1>
+
+            <p>بعض الصداقات لا تنتهي بالسنوات.</p>
+
+            <div id="final-card" class="certificate">
+
+                <h2>عَهْدُ صَدَاقَة</h2>
+
+                <div class="certificate-line"></div>
+
+                <p>هذا العهد يجمع بين</p>
+
+                <h2 id="certificate-name"></h2>
+
+                <p>ومؤمن القصاص</p>
+
+                <div class="certificate-line"></div>
+
+                <p>رسالة الصديق:</p>
+
+                <p id="certificate-message"></p>
+
+                <h3 id="certificate-duration"></h3>
+
+                <p id="certificate-date"></p>
+
+                <img
+                    src="https://files.catbox.moe/8vnlm3.png"
+                    class="certificate-fingerprint">
+
+                <div class="wax-seal">M</div>
+
+                <p class="certificate-footer">
+                    الود لا تنهيه السنوات
+                </p>
+
+                <small>مؤمن القصاص</small>
+
+            </div>
+
+            <button class="main-button" onclick="saveCertificate()">
+                📜 احفظ عهدنا صورة
+            </button>
+
+            <button class="secondary-button" onclick="location.reload()">
+                العودة للبداية
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
