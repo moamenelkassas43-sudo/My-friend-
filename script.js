@@ -1,403 +1,650 @@
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 const screens = [
   "loginScreen",
   "welcomeScreen",
-  "formScreen",
-  "messageScreen",
+  "detailsScreen",
+  "termsScreen",
+  "letterScreen",
+  "fingerprintScreen",
   "certificateScreen"
 ];
 
-let currentData = {};
+let agreement = {};
 let drawing = false;
 let hasFingerprint = false;
 
-function showScreen(id) {
-  screens.forEach(screenId => {
-    $(screenId).classList.remove("active");
+
+/* التنقل بين الصفحات */
+
+function goToScreen(id) {
+
+  screens.forEach(screen => {
+    $(screen).classList.remove("active");
   });
 
   setTimeout(() => {
     $(id).classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
   }, 100);
 }
 
-function showToast(message) {
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
+
+/* التنبيهات */
+
+function toast(message) {
+
+  const element = $("toast");
+
+  element.textContent = message;
+  element.classList.add("show");
 
   setTimeout(() => {
-    toast.classList.remove("show");
+    element.classList.remove("show");
   }, 3000);
+
 }
+
+
+/* النجوم */
+
+function createStars() {
+
+  const container = $("stars");
+
+  for (let i = 0; i < 140; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    const size = Math.random() * 2.5 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay = Math.random() * 4 + "s";
+    star.style.animationDuration = (2 + Math.random() * 4) + "s";
+
+    container.appendChild(star);
+
+  }
+
+}
+
 
 /* الثلوج */
+
 function createSnow() {
-  const layer = $("snowLayer");
+
+  const container = $("snow");
 
   for (let i = 0; i < 35; i++) {
-    const snow = document.createElement("span");
-    snow.className = "snowflake";
-    snow.textContent = Math.random() > .5 ? "❄" : "·";
-    snow.style.left = Math.random() * 100 + "%";
-    snow.style.fontSize = (9 + Math.random() * 15) + "px";
-    snow.style.animationDuration = (8 + Math.random() * 15) + "s";
-    snow.style.animationDelay = (-Math.random() * 15) + "s";
-    layer.appendChild(snow);
-  }
-}
 
-/* ورود وزهور متحركة */
-function createFloatingDecor() {
-  const layer = $("floatingDecor");
-  const flowers = ["❀", "✿", "❁", "♡", "✧"];
+    const snowflake = document.createElement("span");
 
-  setInterval(() => {
-    const item = document.createElement("span");
-    item.className = "floating-item";
-    item.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-    item.style.left = Math.random() * 100 + "%";
-    item.style.fontSize = (16 + Math.random() * 23) + "px";
-    item.style.color = ["#ffe0ed", "#e4e2ff", "#d8f5fa", "#f7d5e5"][Math.floor(Math.random() * 4)];
-    item.style.animationDuration = (7 + Math.random() * 6) + "s";
+    snowflake.className = "snowflake";
+    snowflake.textContent = "❄";
 
-    layer.appendChild(item);
-    setTimeout(() => item.remove(), 14000);
-  }, 650);
-}
+    snowflake.style.left = Math.random() * 100 + "%";
+    snowflake.style.fontSize = (8 + Math.random() * 12) + "px";
 
-/* اختيار الصياغة المناسبة للاسم */
-function detectGender(name) {
-  const clean = name.trim().replace(/[أإآ]/g, "ا");
+    snowflake.style.animationDuration =
+      (9 + Math.random() * 15) + "s";
 
-  const femaleNames = [
-    "فاطمه", "مريم", "ساره", "سارة", "نور", "ملك", "منه", "منة",
-    "يارا", "جنى", "جنه", "جود", "حبيبه", "حبيبة", "رحمه", "رحمة",
-    "ندى", "نورا", "رنا", "ريم", "هنا", "هبه", "هبة", "بسمله",
-    "بسملة", "روان", "مي", "دينا", "شهد", "آية", "ايه", "اسراء",
-    "إسراء", "رانيا", "داليا", "سلمى", "سلمي", "ملك", "فرح",
-    "لينا", "ليلى", "ليلي", "جهاد", "دعاء", "امل", "أمل",
-    "شيماء", "ياسمين", "اسماء", "أسماء", "زينب", "صفاء"
-  ];
+    snowflake.style.animationDelay =
+      (-Math.random() * 15) + "s";
 
-  const firstName = clean.split(/\s+/)[0];
+    container.appendChild(snowflake);
 
-  if (femaleNames.some(n => n.replace(/[أإآ]/g, "ا") === firstName)) {
-    return "female";
   }
 
-  if (/(ة|اء)$/.test(firstName)) {
-    return "female";
-  }
-
-  return "male";
 }
 
-function getPersonalMessage(name, gender) {
-  if (gender === "female") {
-    return `إلى ${name}...
 
-يمكن مش كل يوم بنقول للناس اللي في حياتنا هما غاليين قد إيه، وممكن ساعات ننشغل وننسى نعبر عن تقديرنا، لكن الحقيقة إن وجود بعض الأشخاص بيكون له معنى مختلف.
+/* التاريخ */
 
-وأنتِ من الأشخاص اللي وجودهم يستحق التقدير، والذكريات الحلوة معاهم تستحق إنها تفضل موجودة مهما عدّت الأيام.
+const now = new Date();
 
-أنا مش بكتب الكلام ده لمجرد تجديد عهد أو الاحتفاظ بورقة، أنا بكتبه علشان أقولك إن الود والاحترام والتقدير حاجات مش مرتبطة بوقت معين، وإن كل لحظة جميلة بتفضل ليها قيمة حتى بعد ما تعدّي.
+function dateValue(date) {
 
-أتمنى تفضلي دايمًا بخير، وتحققي كل اللي بتتمنيه، وتفضلي محافظة على قلبك الجميل وروحك الطيبة. ولو الأيام أخدت كل واحد في طريق، تفضلي فاكرة إن فيه ذكرى حلوة وعهد اتكتب بكل صدق.
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
 
-العهد ده مش وعد إن كل حاجة هتفضل زي ما هي، لكنه وعد إننا نحافظ على الاحترام والود، وإن الذكريات الجميلة تفضل دايمًا مصدر ابتسامة.
-
-بكل الود والتقدير،
-مؤمن هشام القصاص.`;
-  }
-
-  return `إلى ${name}...
-
-مش كل الناس اللي بنقابلها في حياتنا بتسيب أثر، ومش كل العلاقات بتكون مجرد أيام بتعدّي. فيه أشخاص وجودهم بيضيف للحياة معنى، وبيخلّي للذكريات طعم مختلف.
-
-وعشان كده، حبيت إن العهد ده يكون أكتر من مجرد ورقة أو تاريخ؛ يكون رسالة تقدير ووفاء، وتذكار للحظات حلوة تستحق إنها تفضل في الذاكرة.
-
-أتمنى تفضل دايمًا بخير، وتحقق اللي بتسعى له، وتلاقي في طريقك كل خير ونجاح. وخليك فاكر إن أجمل ما في العلاقات مش كثرة الكلام، لكن المواقف الطيبة والاحترام والصدق.
-
-يمكن الأيام تتغير، والظروف تختلف، وكل واحد يكون له طريقه، لكن ده مش معناه إن الذكريات الجميلة تفقد قيمتها. بالعكس، أحيانًا ذكرى واحدة صادقة بتفضل أغلى من كلام كتير.
-
-العهد ده تجديد للود والاحترام والتقدير، وتأكيد إن الأثر الجميل عمره ما بيكون حاجة عابرة.
-
-بكل الود والاحترام،
-مؤمن هشام القصاص.`;
 }
 
-function formatDate(dateString) {
-  if (!dateString) return "غير محدد";
+const today = dateValue(now);
 
-  const date = new Date(dateString + "T12:00:00");
+$("agreementDate").value = today;
+$("startDate").value = today;
+
+
+function formatDate(value) {
+
+  if (!value) return "غير محدد";
+
+  const date = new Date(value + "T12:00:00");
 
   return new Intl.DateTimeFormat("ar-EG", {
     day: "numeric",
     month: "long",
     year: "numeric"
   }).format(date);
+
 }
 
-function calculateEndDate(startDate, duration) {
-  if (duration === "life") return "عهد مفتوح";
 
-  const date = new Date(startDate + "T12:00:00");
-  date.setFullYear(date.getFullYear() + Number(duration));
+function calculateEndDate(start, duration) {
 
-  return formatDate(
-    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
+  if (duration === "life") {
+    return "عهد مفتوح";
+  }
+
+  const date = new Date(start + "T12:00:00");
+
+  date.setFullYear(
+    date.getFullYear() + Number(duration)
   );
+
+  return formatDate(dateValue(date));
+
 }
 
-/* بداية الموقع */
+
+/* صياغة الرسالة حسب الاسم */
+
+function detectGender(name) {
+
+  const firstName = name.trim().split(/\s+/)[0];
+
+  const femaleNames = [
+    "فاطمة", "مريم", "سارة", "ملك", "منة", "منه",
+    "يارا", "جنى", "جنة", "جود", "حبيبة", "رحمة",
+    "ندى", "رنا", "ريم", "هنا", "هبة", "بسملة",
+    "روان", "دينا", "شهد", "آية", "ايه", "إسراء",
+    "رانيا", "داليا", "سلمى", "فرح", "لينا", "ليلى",
+    "دعاء", "أمل", "شيماء", "ياسمين", "أسماء", "زينب",
+    "صفاء", "نورهان", "ميار", "ملك", "جهاد"
+  ];
+
+  const normalized = firstName
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي");
+
+  const matches = femaleNames.some(name => {
+    const n = name
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ى/g, "ي");
+
+    return n === normalized;
+  });
+
+  if (matches) return "female";
+
+  if (/[ة]$/.test(firstName)) return "female";
+
+  return "male";
+
+}
+
+
+function createLetter(name, gender) {
+
+  if (gender === "female") {
+
+    return `إلى ${name}...
+
+فيه أشخاص وجودهم في حياتنا بيضيف معنى جميل، وفيه ذكريات مهما عدّى عليها الوقت بتفضل محتفظة بمكانتها.
+
+وحبيت إن العهد ده يكون رسالة تقدير ليكي، مش مجرد ورقة أو تاريخ بيتكتب. رسالة تقول إن الود والاحترام والتعامل الطيب حاجات تستحق إننا نحافظ عليها.
+
+أتمنى ليكي أيام مليانة خير ونجاح وراحة بال، وتوصلي لكل حاجة نفسك فيها، وتفضلي دايمًا فخورة بنفسك وبكل خطوة بتاخديها.
+
+يمكن الأيام تتغير، وكل واحد يكون عنده مسؤولياته وطريقه، لكن الذكريات الجميلة بتفضل جزء لطيف من حكايتنا.
+
+وعشان كده العهد ده بيني وبينك قائم على الصدق والاحترام والتقدير، وعلى إن كل واحد يتمنى للتاني الخير من قلبه.
+
+أتمنى تكون الوثيقة دي ذكرى حلوة ترجعي لها بابتسامة، وتفتكري إن فيه لحظة اتكتبت فيها كلمات صادقة بكل تقدير.
+
+بكل الود والتقدير،
+مؤمن هشام القصاص.`;
+
+  }
+
+  return `إلى ${name}...
+
+مش كل الناس اللي بنقابلها في حياتنا بتسيب أثر، ومش كل العلاقات بتكون مجرد أيام بتعدّي.
+
+فيه أشخاص وجودهم بيضيف معنى، والذكريات معاهم بتكون ليها قيمة مختلفة.
+
+وحبيت إن العهد ده يكون رسالة تقدير ليك، مش مجرد ورقة أو تاريخ بيتكتب. رسالة تقول إن الود والاحترام والتعامل الطيب حاجات تستحق إننا نحافظ عليها.
+
+أتمنى ليك أيام مليانة خير ونجاح، وتوصل لكل حاجة بتسعى ليها، وتفضل دايمًا فخور بنفسك وبكل خطوة بتاخدها.
+
+يمكن الأيام تتغير، وكل واحد يكون عنده مسؤولياته وطريقه، لكن الذكريات الجميلة بتفضل جزء لطيف من حكايتنا.
+
+وعشان كده العهد ده بيني وبينك قائم على الصدق والاحترام والتقدير، وعلى إن كل واحد يتمنى للتاني الخير من قلبه.
+
+أتمنى تكون الوثيقة دي ذكرى حلوة ترجع لها بابتسامة، وتفتكر إن فيه لحظة اتكتبت فيها كلمات صادقة بكل تقدير.
+
+بكل الود والاحترام،
+مؤمن هشام القصاص.`;
+
+}
+
+
+/* شاشة الدخول */
+
 $("enterBtn").addEventListener("click", () => {
+
   const name = $("visitorName").value.trim();
 
   if (name.length < 2) {
-    showToast("اكتب اسمك الأول علشان نبدأ الحكاية.");
+    toast("اكتب اسمك الأول علشان نبدأ.");
     $("visitorName").focus();
     return;
   }
 
-  $("welcomeName").textContent = name;
-  $("welcomeMessage").textContent =
-    `أهلًا بيك يا ${name}، وجودك هنا بداية لذكرى جديدة. خلينا نصنع حاجة جميلة تفضل فاكرها.`;
+  agreement.visitorName = name;
 
-  showScreen("welcomeScreen");
+  $("welcomeName").textContent = name;
+
+  $("welcomeText").textContent =
+    `أهلًا بيك يا ${name}، وجودك هنا بداية لحكاية عهد جديد. في الخطوات الجاية هتشارك بنفسك في كتابة عهد صداقة متبادل، وتترك بصمتك في وثيقة تفضل ذكرى جميلة.`;
+
+  goToScreen("welcomeScreen");
+
 });
+
 
 $("visitorName").addEventListener("keydown", event => {
-  if (event.key === "Enter") $("enterBtn").click();
+
+  if (event.key === "Enter") {
+    $("enterBtn").click();
+  }
+
 });
 
-$("startBtn").addEventListener("click", () => {
-  showScreen("formScreen");
+
+/* بدء العهد */
+
+$("beginBtn").addEventListener("click", () => {
+
+  goToScreen("detailsScreen");
+
 });
 
-/* تعبئة التاريخ */
-const today = new Date();
-const todayString =
-  `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
-$("agreementDate").value = todayString;
-$("startDate").value = todayString;
+/* الانتقال من البيانات إلى بنود العهد */
 
-/* إنشاء العهد */
-$("createBtn").addEventListener("click", () => {
+$("detailsNext").addEventListener("click", () => {
+
   const friendName = $("friendName").value.trim();
+
   const agreementDate = $("agreementDate").value;
   const startDate = $("startDate").value;
   const duration = $("duration").value;
 
   if (friendName.length < 2) {
-    showToast("اكتب اسم الصديق أو الصديقة الأول.");
+    toast("اكتب اسم الطرف الثاني.");
     $("friendName").focus();
     return;
   }
 
   if (!agreementDate || !startDate) {
-    showToast("من فضلك اختار التواريخ المطلوبة.");
+    toast("من فضلك أدخل التواريخ المطلوبة.");
     return;
   }
 
   if (new Date(startDate) < new Date(agreementDate)) {
-    showToast("بداية العهد لا يمكن أن تسبق تاريخ تحريره.");
+    toast("بداية العهد لا يمكن أن تسبق تاريخ تحريره.");
     return;
   }
 
-  const gender = detectGender(friendName);
-  const message = getPersonalMessage(friendName, gender);
+  agreement.friendName = friendName;
+  agreement.agreementDate = agreementDate;
+  agreement.startDate = startDate;
+  agreement.duration = duration;
 
-  currentData = {
+  agreement.gender = detectGender(friendName);
+
+  agreement.message = createLetter(
     friendName,
-    agreementDate,
-    startDate,
-    duration,
-    gender,
-    message
-  };
+    agreement.gender
+  );
 
-  $("messageTitle").textContent =
-    gender === "female"
-      ? `إلى صديقتنا ${friendName}`
-      : `إلى صديقنا ${friendName}`;
+  goToScreen("termsScreen");
 
-  $("personalMessage").textContent = message;
-
-  showScreen("messageScreen");
-  createFlowerBurst();
 });
 
-$("toCertificateBtn").addEventListener("click", () => {
-  fillCertificate();
-  showScreen("certificateScreen");
-  createFlowerBurst();
-});
 
-/* تجهيز الشهادة */
-function fillCertificate() {
-  const data = currentData;
+/* الموافقة على العهد */
 
-  $("certFriendName").textContent = data.friendName;
-  $("certAgreementDate").textContent = formatDate(data.agreementDate);
-  $("certStartDate").textContent = formatDate(data.startDate);
-  $("certEndDate").textContent = calculateEndDate(data.startDate, data.duration);
+$("approveBtn").addEventListener("click", () => {
 
-  $("certMessage").textContent = data.message;
-}
-
-function createFlowerBurst() {
-  const layer = $("floatingDecor");
-  const flowers = ["❀", "✿", "❁", "♡", "✧"];
-
-  for (let i = 0; i < 24; i++) {
-    const item = document.createElement("span");
-    item.className = "floating-item";
-    item.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-    item.style.left = Math.random() * 100 + "%";
-    item.style.bottom = (10 + Math.random() * 25) + "%";
-    item.style.fontSize = (20 + Math.random() * 28) + "px";
-    item.style.animationDuration = (4 + Math.random() * 4) + "s";
-    item.style.color = "#ffe0ee";
-
-    layer.appendChild(item);
-    setTimeout(() => item.remove(), 8500);
+  if (!$("agreeCheckbox").checked) {
+    toast("اقرأ بنود العهد وحدد موافقتك أولًا.");
+    return;
   }
-}
 
-/* البصمة بالرسم */
-const canvas = $("fingerprintCanvas");
-const ctx = canvas.getContext("2d");
+  agreement.approved = true;
 
-ctx.strokeStyle = "#547b96";
-ctx.lineWidth = 2.5;
-ctx.lineCap = "round";
-ctx.lineJoin = "round";
+  $("letterTitle").textContent =
+    agreement.gender === "female"
+      ? `إلى صديقتنا ${agreement.friendName}`
+      : `إلى صديقنا ${agreement.friendName}`;
 
-function getCanvasPosition(event) {
+  $("letterContent").textContent = agreement.message;
+
+  goToScreen("letterScreen");
+
+});
+
+
+/* الانتقال إلى البصمة */
+
+$("letterNext").addEventListener("click", () => {
+
+  goToScreen("fingerprintScreen");
+
+});
+
+
+/* البصمة */
+
+const fingerprintCanvas = $("fingerprintCanvas");
+const fingerprintContext = fingerprintCanvas.getContext("2d");
+
+fingerprintContext.strokeStyle = "#214a6c";
+fingerprintContext.lineWidth = 4;
+fingerprintContext.lineCap = "round";
+fingerprintContext.lineJoin = "round";
+
+
+function getPosition(event, canvas) {
+
   const rect = canvas.getBoundingClientRect();
 
-  const point = event.touches ? event.touches[0] : event;
-
   return {
-    x: (point.clientX - rect.left) * (canvas.width / rect.width),
-    y: (point.clientY - rect.top) * (canvas.height / rect.height)
+    x: (event.clientX - rect.left) * (canvas.width / rect.width),
+    y: (event.clientY - rect.top) * (canvas.height / rect.height)
   };
+
 }
 
-function startDrawing(event) {
+
+function startDraw(event) {
+
   event.preventDefault();
+
   drawing = true;
 
-  const point = getCanvasPosition(event);
-  ctx.beginPath();
-  ctx.moveTo(point.x, point.y);
+  const point = getPosition(event, fingerprintCanvas);
+
+  fingerprintContext.beginPath();
+
+  fingerprintContext.moveTo(point.x, point.y);
+
 }
+
 
 function draw(event) {
+
   if (!drawing) return;
+
   event.preventDefault();
 
-  const point = getCanvasPosition(event);
-  ctx.lineTo(point.x, point.y);
-  ctx.stroke();
+  const point = getPosition(event, fingerprintCanvas);
+
+  fingerprintContext.lineTo(point.x, point.y);
+  fingerprintContext.stroke();
+
   hasFingerprint = true;
+
 }
 
-function stopDrawing() {
+
+function stopDraw() {
+
   drawing = false;
-  ctx.beginPath();
+  fingerprintContext.beginPath();
+
 }
 
-canvas.addEventListener("pointerdown", startDrawing);
-canvas.addEventListener("pointermove", draw);
-window.addEventListener("pointerup", stopDrawing);
+
+fingerprintCanvas.addEventListener("pointerdown", startDraw);
+fingerprintCanvas.addEventListener("pointermove", draw);
+
+window.addEventListener("pointerup", stopDraw);
+
 
 $("clearFingerprint").addEventListener("click", () => {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  fingerprintContext.clearRect(
+    0,
+    0,
+    fingerprintCanvas.width,
+    fingerprintCanvas.height
+  );
+
   hasFingerprint = false;
-  showToast("تقدر ترسم بصمتك من جديد.");
+
+  toast("تم مسح البصمة، ارسمها من جديد.");
+
 });
 
-/* حفظ الشهادة صورة */
-$("saveBtn").addEventListener("click", async () => {
-  if (typeof html2canvas === "undefined") {
-    showToast("تعذر تحميل أداة حفظ الصورة. تأكد من اتصال الإنترنت.");
+
+/* نقل البصمة إلى الشهادة */
+
+function copyFingerprint() {
+
+  const target = $("certFingerprint");
+  const context = target.getContext("2d");
+
+  context.clearRect(0, 0, target.width, target.height);
+
+  if (!hasFingerprint) return;
+
+  context.drawImage(
+    fingerprintCanvas,
+    0,
+    0,
+    target.width,
+    target.height
+  );
+
+}
+
+
+/* تجهيز الوثيقة */
+
+function prepareCertificate() {
+
+  if (!agreement.approved) {
+    toast("يجب الموافقة على العهد أولًا.");
+    return false;
+  }
+
+  $("certFriendName").textContent = agreement.friendName;
+
+  $("certAgreementDate").textContent =
+    formatDate(agreement.agreementDate);
+
+  $("certStartDate").textContent =
+    formatDate(agreement.startDate);
+
+  $("certEndDate").textContent =
+    calculateEndDate(
+      agreement.startDate,
+      agreement.duration
+    );
+
+  $("certMainText").textContent =
+    `نحن ${"مؤمن هشام القصاص"} و${agreement.friendName}، نُجدد بهذا العهد اتفاقنا على أن تكون علاقتنا قائمة على الود والاحترام والصدق والتقدير المتبادل. ونؤكد أن هذه الوثيقة ذكرى رمزية تعبّر عن اختيارنا المشترك للحفاظ على المعاملة الطيبة والذكريات الجميلة، مع احترام حرية كل طرف وظروفه واختياراته.`;
+
+  copyFingerprint();
+
+  return true;
+
+}
+
+
+/* إصدار الوثيقة */
+
+$("finishBtn").addEventListener("click", () => {
+
+  if (!agreement.approved) {
+    toast("لا يمكن إصدار الوثيقة قبل موافقة الطرفين.");
     return;
   }
 
+  if (!hasFingerprint) {
+    toast("ارسم بصمتك الأول علشان تكتمل الوثيقة.");
+    return;
+  }
+
+  prepareCertificate();
+
+  goToScreen("certificateScreen");
+
+});
+
+
+/* حفظ الشهادة PNG */
+
+$("saveBtn").addEventListener("click", async () => {
+
   const button = $("saveBtn");
+
+  if (typeof html2canvas === "undefined") {
+    toast("أداة حفظ الصورة لم يتم تحميلها. تأكد من الإنترنت.");
+    return;
+  }
+
   button.disabled = true;
-  button.textContent = "جاري تجهيز الشهادة...";
+  button.textContent = "جاري تجهيز الصورة...";
 
   try {
+
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
     }
 
     const certificate = $("certificate");
 
-    const canvasImage = await html2canvas(certificate, {
+    const image = await html2canvas(certificate, {
+
       scale: 2,
-      useCORS: true,
-      backgroundColor: null,
+
       width: 794,
       height: 1123,
+
       windowWidth: 1000,
+
+      useCORS: true,
+
+      backgroundColor: "#101e36",
+
       logging: false
+
     });
 
     const blob = await new Promise(resolve => {
-      canvasImage.toBlob(resolve, "image/png", 1);
+      image.toBlob(resolve, "image/png");
     });
 
-    if (!blob) throw new Error("Image creation failed");
+    if (!blob) {
+      throw new Error("PNG creation failed");
+    }
 
     const url = URL.createObjectURL(blob);
+
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = `عهد-صداقة-${currentData.friendName}.png`;
+
+    link.download =
+      `عهد-الصداقة-${agreement.friendName}.png`;
 
     document.body.appendChild(link);
+
     link.click();
+
     link.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 3000);
 
-    showToast("تم حفظ الشهادة بنجاح ❤️");
+    toast("تم حفظ وثيقة العهد بنجاح.");
 
   } catch (error) {
+
     console.error(error);
-    showToast("حصلت مشكلة أثناء حفظ الصورة. جرّب مرة تانية.");
+
+    toast("حدثت مشكلة أثناء حفظ الصورة. حاول مرة أخرى.");
+
   } finally {
+
     button.disabled = false;
-    button.textContent = "حفظ الشهادة صورة PNG";
+    button.textContent = "حفظ PNG";
+
   }
+
 });
+
 
 /* الطباعة */
+
 $("printBtn").addEventListener("click", () => {
+
   window.print();
+
 });
 
-/* بداية عهد جديد */
+
+/* عهد جديد */
+
 $("restartBtn").addEventListener("click", () => {
+
+  agreement = {};
+
+  $("visitorName").value = "";
   $("friendName").value = "";
-  $("agreementDate").value = todayString;
-  $("startDate").value = todayString;
+
+  $("agreementDate").value = today;
+  $("startDate").value = today;
+
   $("duration").value = "1";
 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  hasFingerprint = false;
-  currentData = {};
+  $("agreeCheckbox").checked = false;
 
-  showScreen("loginScreen");
+  fingerprintContext.clearRect(
+    0,
+    0,
+    fingerprintCanvas.width,
+    fingerprintCanvas.height
+  );
+
+  hasFingerprint = false;
+
+  goToScreen("loginScreen");
+
 });
 
+
 /* تشغيل التأثيرات */
+
+createStars();
 createSnow();
-createFloatingDecor();
