@@ -1,34 +1,36 @@
-/* =========================
+/* =================================
    FRIENDSHIP COVENANT
-   MAIN JAVASCRIPT
-========================= */
+   VERSION 2.0
+================================= */
 
 
 /* ELEMENTS */
 
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const screens = [
-    "loginScreen",
-    "welcomeScreen",
-    "formScreen",
-    "documentScreen"
+const pages = [
+    "loginPage",
+    "welcomePage",
+    "formPage",
+    "documentPage"
 ];
 
-let currentFriend = "";
+let visitor = "";
 
 
-/* =========================
-   SCREEN NAVIGATION
-========================= */
+/* =================================
+   NAVIGATION
+================================= */
 
-function showScreen(screenId) {
+function navigate(pageId) {
 
-    screens.forEach(id => {
+    pages.forEach(id => {
+
         $(id).classList.remove("active");
+
     });
 
-    $(screenId).classList.add("active");
+    $(pageId).classList.add("active");
 
     window.scrollTo({
         top: 0,
@@ -38,227 +40,269 @@ function showScreen(screenId) {
 }
 
 
-/* =========================
+/* =================================
    TOAST
-========================= */
+================================= */
 
-function showToast(message) {
+function toast(message) {
 
-    const toast = $("toast");
+    const box = $("toast");
 
-    toast.textContent = message;
-    toast.classList.add("show");
+    box.textContent = message;
+
+    box.classList.add("show");
 
     setTimeout(() => {
-        toast.classList.remove("show");
+
+        box.classList.remove("show");
+
     }, 3000);
 
 }
 
 
-/* =========================
+/* =================================
    SNOW ANIMATION
-========================= */
+================================= */
 
-function createSnow() {
+function startSnow() {
 
-    const container = $("snow-container");
+    const container = $("snow");
 
-    for (let i = 0; i < 35; i++) {
+    for (let i = 0; i < 55; i++) {
 
-        const snow = document.createElement("span");
+        const item = document.createElement("span");
 
-        snow.className = "snowflake";
-        snow.innerHTML = "❄";
+        item.className = "snow";
 
-        snow.style.left = Math.random() * 100 + "%";
+        item.textContent = "❄";
 
-        snow.style.fontSize =
-            (Math.random() * 12 + 8) + "px";
+        item.style.left = Math.random() * 100 + "vw";
 
-        snow.style.animationDuration =
-            (Math.random() * 10 + 8) + "s";
+        item.style.fontSize =
+            (Math.random() * 12 + 6) + "px";
 
-        snow.style.animationDelay =
-            (Math.random() * 10) + "s";
+        item.style.opacity =
+            Math.random() * .6 + .2;
 
-        container.appendChild(snow);
+        item.style.animationDuration =
+            (Math.random() * 12 + 7) + "s";
+
+        item.style.animationDelay =
+            (Math.random() * 12) + "s";
+
+        container.appendChild(item);
 
     }
 
 }
 
 
-/* =========================
-   PETALS / FLOWERS
-========================= */
+/* =================================
+   FLOWER ANIMATION
+================================= */
 
-function createFlowers() {
+function flowerRain() {
 
-    const flowers = ["🌹", "🌸", "❄️", "🌷", "✿"];
+    const container = $("petals");
 
-    for (let i = 0; i < 30; i++) {
+    const flowers = [
+        "🌹",
+        "🌸",
+        "❄️",
+        "🌷",
+        "✿"
+    ];
 
-        const flower = document.createElement("div");
+    for (let i = 0; i < 35; i++) {
 
-        flower.textContent =
+        const item = document.createElement("span");
+
+        item.textContent =
             flowers[Math.floor(Math.random() * flowers.length)];
 
-        flower.style.position = "fixed";
-        flower.style.left = Math.random() * 100 + "vw";
-        flower.style.top = "-50px";
+        item.style.position = "absolute";
 
-        flower.style.fontSize =
-            (Math.random() * 15 + 15) + "px";
+        item.style.left = Math.random() * 100 + "vw";
 
-        flower.style.zIndex = "20";
-        flower.style.pointerEvents = "none";
+        item.style.top = "-40px";
 
-        document.body.appendChild(flower);
+        item.style.fontSize =
+            (Math.random() * 15 + 14) + "px";
 
-        const duration = Math.random() * 4000 + 4000;
+        container.appendChild(item);
 
-        flower.animate(
+        const duration =
+            Math.random() * 4000 + 3500;
+
+        item.animate(
+
             [
+
                 {
                     transform: "translateY(0) rotate(0deg)",
                     opacity: 1
                 },
+
                 {
                     transform:
-                        `translateY(${window.innerHeight + 100}px) rotate(360deg)`,
+                        `translateY(${innerHeight + 100}px) rotate(400deg)`,
                     opacity: 0
                 }
+
             ],
+
             {
-                duration: duration,
+                duration,
                 easing: "linear"
             }
+
         );
 
-        setTimeout(() => flower.remove(), duration);
+        setTimeout(() => item.remove(), duration);
 
     }
 
 }
 
 
-/* =========================
+/* =================================
    LOGIN
-========================= */
+================================= */
 
-$("loginBtn").addEventListener("click", function () {
+$("loginButton").addEventListener("click", () => {
 
     const name = $("visitorName").value.trim();
 
     if (!name) {
-        showToast("اكتب اسمك الأول ❤️");
+
+        toast("اكتب اسمك الأول ❤️");
+
         $("visitorName").focus();
+
         return;
+
     }
 
-    currentFriend = name;
+    visitor = name;
 
     $("welcomeName").textContent = name;
+
     $("friendName").value = name;
 
-    showScreen("welcomeScreen");
+    navigate("welcomePage");
 
-    createFlowers();
+    flowerRain();
 
 });
 
 
-$("visitorName").addEventListener("keydown", function (event) {
+$("visitorName").addEventListener("keydown", event => {
 
     if (event.key === "Enter") {
-        $("loginBtn").click();
+
+        $("loginButton").click();
+
     }
 
 });
 
 
-/* =========================
+/* =================================
    WELCOME
-========================= */
+================================= */
 
-$("startBtn").addEventListener("click", function () {
+$("continueButton").addEventListener("click", () => {
 
-    showScreen("formScreen");
+    navigate("formPage");
 
 });
 
 
-/* =========================
-   DATE HELPERS
-========================= */
+/* =================================
+   DATE FUNCTIONS
+================================= */
 
-function formatDate(dateString) {
+function todayDate() {
 
-    if (!dateString) return "---";
+    const d = new Date();
 
-    const date = new Date(dateString + "T12:00:00");
+    const y = d.getFullYear();
+
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+
+    const day = String(d.getDate()).padStart(2, "0");
+
+    return `${y}-${m}-${day}`;
+
+}
+
+
+function formatDate(value) {
+
+    if (!value) return "---";
+
+    const date = new Date(value + "T12:00:00");
 
     return new Intl.DateTimeFormat("ar-EG", {
-        year: "numeric",
+
+        day: "numeric",
+
         month: "long",
-        day: "numeric"
+
+        year: "numeric"
+
     }).format(date);
 
 }
 
 
-function addYears(dateString, years) {
+function addYears(value, years) {
 
-    if (!dateString || !years) return "";
-
-    const date = new Date(dateString + "T12:00:00");
+    const date = new Date(value + "T12:00:00");
 
     const originalDay = date.getDate();
 
     date.setFullYear(date.getFullYear() + years);
 
-    // Handle leap day and shorter months.
     if (date.getDate() !== originalDay) {
+
         date.setDate(0);
+
     }
 
-    const year = date.getFullYear();
+    return [
 
-    const month = String(date.getMonth() + 1).padStart(2, "0");
+        date.getFullYear(),
 
-    const day = String(date.getDate()).padStart(2, "0");
+        String(date.getMonth() + 1).padStart(2, "0"),
 
-    return `${year}-${month}-${day}`;
+        String(date.getDate()).padStart(2, "0")
+
+    ].join("-");
 
 }
 
 
-/* =========================
+/* =================================
    INITIAL DATES
-========================= */
+================================= */
 
-const today = new Date();
+$("agreementDate").value = todayDate();
 
-const todayString = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0")
-].join("-");
-
-$("agreementDate").value = todayString;
-$("startDate").value = todayString;
+$("startDate").value = todayDate();
 
 
-/* =========================
+/* =================================
    DURATION
-========================= */
+================================= */
 
-$("duration").addEventListener("change", function () {
+$("duration").addEventListener("change", () => {
 
-    const custom = this.value === "custom";
+    const custom =
+        $("duration").value === "custom";
 
-    $("customDurationBox").classList.toggle(
+    $("customField").classList.toggle(
         "hidden",
         !custom
     );
@@ -268,27 +312,31 @@ $("duration").addEventListener("change", function () {
 });
 
 
-function getDuration() {
+function selectedYears() {
 
     if ($("duration").value === "custom") {
 
-        const customValue = Number(
-            $("customDuration").value
-        );
+        const value = Number($("customYears").value);
 
         if (
-            !Number.isInteger(customValue) ||
-            customValue < 1 ||
-            customValue > 50
+            !Number.isInteger(value) ||
+            value < 1 ||
+            value > 50
         ) {
+
             return null;
+
         }
 
-        return customValue;
+        return value;
 
     }
 
-    return Number($("duration").value);
+    const value = Number($("duration").value);
+
+    return Number.isInteger(value) && value > 0
+        ? value
+        : null;
 
 }
 
@@ -297,14 +345,18 @@ function calculateEndDate() {
 
     const start = $("startDate").value;
 
-    const years = getDuration();
+    const years = selectedYears();
 
     if (!start || !years) {
+
         $("endDate").value = "";
+
         return;
+
     }
 
-    $("endDate").value = addYears(start, years);
+    $("endDate").value =
+        addYears(start, years);
 
 }
 
@@ -314,232 +366,259 @@ $("startDate").addEventListener(
     calculateEndDate
 );
 
-$("customDuration").addEventListener(
+$("customYears").addEventListener(
     "input",
     calculateEndDate
 );
 
 
-/* =========================
-   CREATE DOCUMENT
-========================= */
+/* =================================
+   CREATE CERTIFICATE
+================================= */
 
-$("createBtn").addEventListener("click", function () {
+$("createDocument").addEventListener("click", () => {
 
-    const friend = $("friendName").value.trim();
+    const friend =
+        $("friendName").value.trim();
 
-    const agreementDate = $("agreementDate").value;
+    const agreementDate =
+        $("agreementDate").value;
 
-    const startDate = $("startDate").value;
+    const startDate =
+        $("startDate").value;
 
-    const duration = getDuration();
+    const years =
+        selectedYears();
 
     if (!friend) {
-        showToast("اكتب اسم الصديق ❤️");
+
+        toast("اكتب اسم صديقك الأول ❤️");
+
+        $("friendName").focus();
+
         return;
+
     }
 
     if (!agreementDate || !startDate) {
-        showToast("راجع التواريخ من فضلك");
+
+        toast("من فضلك حدد التواريخ");
+
         return;
+
+    }
+
+    if (!years) {
+
+        toast("اختار مدة تجديد صحيحة");
+
+        return;
+
     }
 
     if (agreementDate < startDate) {
-        showToast("تاريخ تحرير العهد لا يمكن أن يسبق بدايته");
+
+        toast("تاريخ التحرير لا يسبق بداية العهد");
+
         return;
+
     }
 
-    if (!duration) {
-        showToast("حدد مدة التجديد بشكل صحيح");
-        return;
-    }
+    visitor = friend;
 
-    currentFriend = friend;
-
-    const endDate = addYears(startDate, duration);
-
-    if (!endDate) {
-        showToast("حدث خطأ في حساب التاريخ");
-        return;
-    }
+    const endDate =
+        addYears(startDate, years);
 
     $("endDate").value = endDate;
 
-    /* Fill Document */
+    /* Fill Certificate */
 
-    $("docFriendName").textContent = friend;
+    $("certificateFriend").textContent =
+        friend;
 
-    $("docSignature").textContent = friend;
+    $("printFriend").textContent =
+        friend;
 
-    $("docDate").textContent =
+    $("printDate").textContent =
         formatDate(agreementDate);
 
-    $("docStart").textContent =
+    $("printStart").textContent =
         formatDate(startDate);
 
-    $("docEnd").textContent =
+    $("printEnd").textContent =
         formatDate(endDate);
 
-    $("docDuration").textContent =
-        duration + (duration === 1 ? " سنة" : " سنوات");
+    $("printDuration").textContent =
+        years === 1
+            ? "سنة واحدة"
+            : years + " سنوات";
 
-    $("secondApprovalText").textContent =
-        `أوافق أنا ${friend} على تجديد عهد الصداقة.`;
+    navigate("documentPage");
 
-    /* Reset Approvals */
-
-    $("firstApproval").checked = false;
-    $("secondApproval").checked = false;
-
-    $("approvalStatus").textContent = "";
-
-    $("documentActions").classList.add("hidden");
-
-    showScreen("documentScreen");
-
-    createFlowers();
+    flowerRain();
 
 });
 
 
-/* =========================
-   APPROVAL
-========================= */
-
-$("approveBtn").addEventListener("click", function () {
-
-    const first = $("firstApproval").checked;
-
-    const second = $("secondApproval").checked;
-
-    if (!first || !second) {
-
-        showToast("لازم موافقة الطرفين أولاً ❤️");
-
-        return;
-
-    }
-
-    $("approvalStatus").textContent =
-        "تم تأكيد الموافقة على تجديد العهد بنجاح ❤️";
-
-    $("approvalStatus").style.color = "#c8f5df";
-
-    $("documentActions").classList.remove("hidden");
-
-    createFlowers();
-
-    showToast("مبروك! تم تجديد عهد الصداقة 🌹");
-
-});
-
-
-/* =========================
+/* =================================
    DOWNLOAD PNG
-========================= */
+================================= */
 
-$("downloadBtn").addEventListener("click", async function () {
+$("saveImage").addEventListener("click", async function () {
 
-    const documentPage = $("documentPage");
+    const button = this;
 
-    const originalText = this.innerHTML;
+    const oldText = button.innerHTML;
 
-    this.innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i> جاري تجهيز الصورة...';
+    button.disabled = true;
 
-    this.disabled = true;
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> جاري تجهيز الشهادة...';
 
     try {
 
-        if (document.fonts && document.fonts.ready) {
-            await document.fonts.ready;
+        if (!window.html2canvas) {
+
+            throw new Error("مكتبة الصور لم يتم تحميلها");
+
         }
 
+        if (document.fonts && document.fonts.ready) {
+
+            await document.fonts.ready;
+
+        }
+
+        const certificate = $("certificate");
+
         const canvas = await html2canvas(
-            documentPage,
+
+            certificate,
+
             {
+
                 scale: 3,
+
+                backgroundColor: "#f4f9fd",
+
                 useCORS: true,
-                backgroundColor: "#ffffff",
-                logging: false
+
+                allowTaint: false,
+
+                logging: false,
+
+                width: certificate.offsetWidth,
+
+                height: certificate.offsetHeight,
+
+                windowWidth: certificate.offsetWidth,
+
+                windowHeight: certificate.offsetHeight
+
             }
+
         );
+
+        const blob = await new Promise(resolve => {
+
+            canvas.toBlob(resolve, "image/png");
+
+        });
+
+        if (!blob) {
+
+            throw new Error("تعذر إنشاء ملف الصورة");
+
+        }
+
+        const url = URL.createObjectURL(blob);
 
         const link = document.createElement("a");
 
-        link.download =
-            "عهد-الصداقة-" + currentFriend + ".png";
+        link.href = url;
 
-        link.href = canvas.toDataURL("image/png");
+        link.download =
+            "وثيقة-عهد-الصداقة.png";
+
+        document.body.appendChild(link);
 
         link.click();
 
-        showToast("تم تجهيز وثيقة العهد بنجاح ❤️");
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+        toast("تم حفظ شهادة الصداقة بنجاح ❤️");
 
     } catch (error) {
 
         console.error(error);
 
-        showToast("تعذر حفظ الصورة. جرب الطباعة بدلاً منها.");
+        toast("تعذر إنشاء الصورة. تأكد من اتصال الإنترنت وحاول مجددًا.");
 
     }
 
-    this.innerHTML = originalText;
-    this.disabled = false;
+    button.disabled = false;
+
+    button.innerHTML = oldText;
 
 });
 
 
-/* =========================
+/* =================================
    PRINT
-========================= */
+================================= */
 
-$("printBtn").addEventListener("click", function () {
+$("printCertificate").addEventListener("click", async () => {
+
+    if (document.fonts && document.fonts.ready) {
+
+        await document.fonts.ready;
+
+    }
 
     window.print();
 
 });
 
 
-/* =========================
+/* =================================
    NEW AGREEMENT
-========================= */
+================================= */
 
-$("restartBtn").addEventListener("click", function () {
+$("newAgreement").addEventListener("click", () => {
 
     $("visitorName").value = "";
 
     $("friendName").value = "";
 
-    $("agreementDate").value = todayString;
+    $("agreementDate").value = todayDate();
 
-    $("startDate").value = todayString;
+    $("startDate").value = todayDate();
 
-    $("duration").value = "1";
+    $("duration").selectedIndex = 0;
 
-    $("customDuration").value = "";
+    $("customYears").value = "";
 
-    $("customDurationBox").classList.add("hidden");
+    $("customField").classList.add("hidden");
 
-    calculateEndDate();
+    $("endDate").value = "";
 
-    currentFriend = "";
+    visitor = "";
 
-    showScreen("loginScreen");
+    navigate("loginPage");
 
-    showToast("جاهزين لعهد جديد؟ ❤️");
+    toast("مستعدين نكتب حكاية جديدة؟ ❄️");
 
 });
 
 
-/* =========================
-   START WEBSITE
-========================= */
+/* =================================
+   INITIALIZE
+================================= */
 
-createSnow();
-
-calculateEndDate();
+startSnow();
 
 console.log(
-    "Friendship Covenant Website Loaded Successfully ❄️"
+    "Friendship Covenant V2.0 Loaded Successfully"
 );
