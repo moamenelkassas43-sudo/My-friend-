@@ -1,413 +1,566 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>عهد الصداقة | Friendship Covenant</title>
+<title>عهد الصداقة | حكاية لا تنتهي</title>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@400;500;600;700&family=Badeen+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Ink&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- IMAGE EXPORT -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-    <!-- Export Image -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <!-- Background -->
-    <div class="background"></div>
-    <div class="background-overlay"></div>
+<!-- BACKGROUND -->
+<div class="winter-background"></div>
+<div class="background-shade"></div>
 
-    <!-- Snow -->
-    <div id="snow-container"></div>
+<!-- ANIMATION LAYERS -->
+<div id="snow"></div>
+<div id="petals"></div>
 
-    <!-- INTRO / LOGIN -->
-    <section class="screen active" id="loginScreen">
+<!-- =========================
+LOGIN
+========================= -->
 
-        <div class="login-card">
+<section class="page active" id="loginPage">
 
-            <div class="winter-icon">
-                <i class="fa-solid fa-snowflake"></i>
+    <div class="login-box glass">
+
+        <div class="login-icon">
+            <i class="fa-regular fa-snowflake"></i>
+        </div>
+
+        <span class="english-title">FRIENDSHIP COVENANT</span>
+
+        <h1>عهد الصداقة</h1>
+
+        <p class="login-description">
+            مش كل الناس بتعدي في حياتنا وخلاص...
+            فيه ناس وجودها بيستاهل نحافظ عليه.
+        </p>
+
+        <div class="input-field">
+
+            <label>خلينا نتعرف عليك الأول</label>
+
+            <div class="input-control">
+
+                <i class="fa-regular fa-user"></i>
+
+                <input
+                    id="visitorName"
+                    type="text"
+                    placeholder="اكتب اسمك هنا..."
+                    maxlength="40"
+                    autocomplete="name"
+                >
+
             </div>
 
-            <div class="small-label">FRIENDSHIP COVENANT</div>
+            <small>اكتب اسمك بالطريقة اللي تحب يظهر بيها.</small>
 
-            <h1>عهد الصداقة</h1>
+        </div>
 
-            <p class="login-description">
-                بعض العهود لا تنتهي بمرور الزمن...
-                وبعض الأشخاص يستحقون أن نُجدد لهم العهد دائمًا.
+        <button class="primary-button" id="loginButton">
+
+            <span>ادخل الحكاية</span>
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+        </button>
+
+        <div class="login-bottom">
+            <span>❄</span>
+            الصداقة الحقيقية عمرها ما بتتقاس بالوقت
+            <span>❄</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+WELCOME
+========================= -->
+
+<section class="page" id="welcomePage">
+
+    <div class="welcome-box glass">
+
+        <div class="welcome-decoration">✦ ❄ ✦</div>
+
+        <span class="welcome-caption">أهلاً بيك في حكاية جديدة</span>
+
+        <h1 id="welcomeName">صديقي العزيز</h1>
+
+        <div class="welcome-line"></div>
+
+        <p>
+            عارف إن الدنيا بتاخدنا في ألف اتجاه،
+            وإن الأيام مش دايمًا بتكون زي ما إحنا عايزين،
+            بس فيه ناس وجودها بيخلّي الأيام أحلى.
+
+            والنهارده مش مجرد يوم عادي،
+            النهارده فرصة نفتكر فيها قيمة الصداقة
+            ونجدد عهد جميل بينا.
+        </p>
+
+        <button class="primary-button" id="continueButton">
+
+            <span>يلا نبدأ</span>
+
+            <i class="fa-solid fa-heart"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+FORM
+========================= -->
+
+<section class="page" id="formPage">
+
+    <div class="form-container glass">
+
+        <div class="form-heading">
+
+            <div class="heading-icon">
+                <i class="fa-solid fa-feather-pointed"></i>
+            </div>
+
+            <span>OUR SPECIAL MOMENT</span>
+
+            <h2>خلينا نوثق الحكاية</h2>
+
+            <p>
+                اختار التفاصيل دي، وسيب الباقي علينا.
             </p>
 
-            <div class="input-group">
-                <label>اسمك إيه؟</label>
+        </div>
 
-                <div class="input-wrapper">
+
+        <div class="form-body">
+
+            <div class="field">
+
+                <label>
                     <i class="fa-regular fa-user"></i>
+                    اسم صاحب العهد
+                </label>
 
-                    <input
-                        type="text"
-                        id="visitorName"
-                        placeholder="اكتب اسمك هنا..."
-                        autocomplete="name"
-                    >
-                </div>
+                <input
+                    type="text"
+                    value="مؤمن هشام القصاص"
+                    readonly
+                >
+
+                <small>الاسم ثابت في الوثيقة.</small>
+
             </div>
 
-            <button class="main-button" id="loginBtn">
-                <span>ابدأ رحلتنا</span>
-                <i class="fa-solid fa-arrow-left"></i>
-            </button>
 
-            <div class="login-footer">
-                الصداقة عهد يتجدد ولا ينتهي
-                <span>❄️</span>
+            <div class="field">
+
+                <label>
+                    <i class="fa-solid fa-user-group"></i>
+                    اسم الصديق
+                </label>
+
+                <input
+                    type="text"
+                    id="friendName"
+                    placeholder="اكتب اسم الشخص اللي بتحب تجدد معاه العهد..."
+                    maxlength="50"
+                >
+
+                <small>الاسم ده هيظهر في الترحيب والوثيقة.</small>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    <i class="fa-regular fa-calendar"></i>
+                    تاريخ تحرير العهد
+                </label>
+
+                <input type="date" id="agreementDate">
+
+                <small>اليوم اللي قررتوا فيه تجددوا العهد.</small>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    <i class="fa-regular fa-calendar-check"></i>
+                    بداية العهد الجديد
+                </label>
+
+                <input type="date" id="startDate">
+
+                <small>اختار اليوم اللي تبدأ منه مدة التجديد.</small>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    <i class="fa-regular fa-clock"></i>
+                    مدة تجديد الصداقة
+                </label>
+
+                <select id="duration">
+
+                    <option value="" disabled selected>
+                        اختار المدة المناسبة...
+                    </option>
+
+                    <option value="1">سنة واحدة</option>
+
+                    <option value="2">سنتان</option>
+
+                    <option value="3">ثلاث سنوات</option>
+
+                    <option value="4">أربع سنوات</option>
+
+                    <option value="5">خمس سنوات</option>
+
+                    <option value="custom">مدة تانية من اختياري</option>
+
+                </select>
+
+                <small>حدد المدة اللي تحب توثقها.</small>
+
+            </div>
+
+
+            <div class="field hidden" id="customField">
+
+                <label>عدد السنوات</label>
+
+                <input
+                    type="number"
+                    id="customYears"
+                    min="1"
+                    max="50"
+                    placeholder="اكتب عدد السنوات..."
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    <i class="fa-solid fa-hourglass-end"></i>
+                    تاريخ انتهاء المدة
+                </label>
+
+                <input
+                    type="date"
+                    id="endDate"
+                    readonly
+                >
+
+                <small>هيتحسب تلقائيًا حسب المدة اللي اخترتها.</small>
+
             </div>
 
         </div>
 
-    </section>
 
+        <div class="form-message">
 
-    <!-- WELCOME -->
-    <section class="screen" id="welcomeScreen">
+            <i class="fa-solid fa-snowflake"></i>
 
-        <div class="welcome-content">
-
-            <div class="welcome-symbol">❄️</div>
-
-            <p class="welcome-small">أهلاً وسهلاً بيك</p>
-
-            <h1 id="welcomeName">صديقي العزيز</h1>
-
-            <p class="welcome-message">
-                في وسط زحمة الأيام وتغير الظروف،
-                فيه ناس وجودها يستحق إننا نحافظ عليه.
-                والنهارده عندنا عهد جديد وذكرى حلوة.
+            <p>
+                كل اللي محتاجينه شوية تفاصيل بسيطة،
+                علشان نحفظ ذكرى حلوة تستاهل تفضل معانا.
             </p>
 
-            <button class="main-button" id="startBtn">
-                تجديد عهد الصداقة
-                <i class="fa-solid fa-heart"></i>
-            </button>
+        </div>
+
+
+        <button class="primary-button" id="createDocument">
+
+            <span>اصنع وثيقة عهدنا</span>
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+DOCUMENT
+========================= -->
+
+<section class="page document-page-screen" id="documentPage">
+
+    <div class="certificate" id="certificate">
+
+        <!-- CERTIFICATE DECORATION -->
+
+        <div class="certificate-border">
+
+            <div class="corner top-right"></div>
+            <div class="corner top-left"></div>
+            <div class="corner bottom-right"></div>
+            <div class="corner bottom-left"></div>
 
         </div>
 
-    </section>
 
+        <div class="certificate-content">
 
-    <!-- AGREEMENT FORM -->
-    <section class="screen" id="formScreen">
+            <div class="certificate-top">
 
-        <div class="form-card">
-
-            <div class="section-heading">
-                <span class="section-icon">
-                    <i class="fa-solid fa-feather-pointed"></i>
-                </span>
-
-                <p>FRIENDSHIP AGREEMENT</p>
-
-                <h2>خلينا نجدد عهدنا</h2>
-
-                <span class="heading-line"></span>
-
-                <p class="section-description">
-                    شوية تفاصيل بسيطة علشان نوثق عهد صداقتنا.
-                </p>
-            </div>
-
-            <div class="form-grid">
-
-                <div class="field">
-                    <label>صاحب العهد الأول</label>
-                    <input type="text" value="مؤمن هشام القصاص" readonly>
-                </div>
-
-                <div class="field">
-                    <label>الصديق العزيز</label>
-                    <input
-                        type="text"
-                        id="friendName"
-                        placeholder="اسم صديقك..."
-                        required
-                    >
-                </div>
-
-                <div class="field">
-                    <label>تاريخ تحرير العهد</label>
-                    <input type="date" id="agreementDate">
-                </div>
-
-                <div class="field">
-                    <label>تاريخ بداية العهد</label>
-                    <input type="date" id="startDate">
-                </div>
-
-                <div class="field full">
-                    <label>مدة تجديد العهد</label>
-
-                    <select id="duration">
-                        <option value="1">سنة واحدة</option>
-                        <option value="2">سنتان</option>
-                        <option value="3">ثلاث سنوات</option>
-                        <option value="4">أربع سنوات</option>
-                        <option value="5">خمس سنوات</option>
-                        <option value="custom">مدة مخصصة</option>
-                    </select>
-                </div>
-
-                <div class="field full hidden" id="customDurationBox">
-                    <label>حدد عدد السنوات</label>
-
-                    <input
-                        type="number"
-                        id="customDuration"
-                        min="1"
-                        max="50"
-                        placeholder="عدد السنوات"
-                    >
-                </div>
-
-                <div class="field full">
-                    <label>تاريخ انتهاء العهد</label>
-
-                    <input
-                        type="date"
-                        id="endDate"
-                        readonly
-                    >
-                </div>
-
-            </div>
-
-            <div class="note-box">
-                <i class="fa-regular fa-snowflake"></i>
-
-                <p>
-                    العهد مش مجرد تاريخ بنكتبه،
-                    لكنه ذكرى جميلة بنقرر نحافظ عليها.
-                </p>
-            </div>
-
-            <button class="main-button" id="createBtn">
-                إنشاء وثيقة العهد
-                <i class="fa-solid fa-file-signature"></i>
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- AGREEMENT DOCUMENT -->
-    <section class="screen" id="documentScreen">
-
-        <div class="document-page">
-
-            <div class="document-decoration top-decoration">
-                ❄ ✦ ❄
-            </div>
-
-            <div class="document-header">
-
-                <div class="document-logo">
+                <div class="certificate-symbol">
                     <i class="fa-solid fa-heart"></i>
                 </div>
 
-                <p class="document-subtitle">
-                    وثيقة شخصية تذكارية
-                </p>
+                <span class="certificate-small">
+                    FRIENDSHIP • MEMORIES • FOREVER
+                </span>
 
-                <h1>وثيقة تجديد<br>عهد الصداقة</h1>
+                <h1>
+                    وثيقة تجديد
+                    <br>
+                    عهد الصداقة
+                </h1>
 
-                <div class="document-divider">
+                <div class="certificate-separator">
                     <span></span>
                     ❄
                     <span></span>
                 </div>
 
+                <p class="certificate-intro">
+                    لأن بعض الأشخاص يستحقون مكانة خاصة
+                </p>
+
             </div>
 
-            <div class="document-intro">
+
+            <div class="certificate-recipient">
 
                 <p>إلى صديقي العزيز</p>
 
-                <h2 id="docFriendName">اسم الصديق</h2>
+                <h2 id="certificateFriend">اسم الصديق</h2>
+
+                <div class="name-decoration">✦</div>
+
+            </div>
+
+
+            <div class="certificate-letter">
 
                 <p>
-                    فيه كلام ساعات بنبقى عايزين نقوله،
-                    وفيه أشخاص وجودهم في حياتنا بيكون له معنى مختلف.
+                    بص يا صاحبي...
+                    يمكن الكلام ده بسيط، ويمكن إحنا مش محتاجين
+                    ورق علشان نثبت إننا أصحاب، بس حبيت يكون
+                    لصداقتنا ذكرى حلوة نرجعلها بعد سنين.
+                </p>
+
+                <p>
+                    أنا عارف إن كل واحد فينا ليه حياته،
+                    وليه ظروفه وأيامه الحلوة والصعبة،
+                    ومش شرط نكون بنتكلم كل يوم أو بنتقابل باستمرار،
+                    لكن ده مش معناه إن الناس الغالية مكانتها بتتغير.
+                </p>
+
+                <p>
+                    أنا مبسوط إنك واحد من الناس اللي جمعتني بيهم
+                    الأيام، وبتمنى إننا نفضل دايمًا على نفس الود
+                    والاحترام، ونشوف بعض في أحسن حال،
+                    ونفرح لنجاح بعض من قلبنا.
+                </p>
+
+                <p>
+                    ولو حصل في يوم اختلاف أو زعل،
+                    أتمنى دايمًا نفتكر الحلو اللي بينا،
+                    وندي لبعض فرصة نفهم بعض،
+                    لأن العِشرة الحلوة تستاهل نحافظ عليها.
+                </p>
+
+                <p>
+                    خلينا نجدد عهدنا إننا نفضل أصحاب بجد،
+                    نكون واضحين مع بعض، نحترم بعض،
+                    ونتمنى الخير لبعض في كل خطوة.
+                </p>
+
+                <p>
+                    ويا رب السنين الجاية تشيل لينا ذكريات أحلى،
+                    ونجاحات أكتر، وأيام نفضل نفتكرها ونحكي عنها.
                 </p>
 
             </div>
 
 
-            <div class="letter-content">
+            <div class="certificate-highlight">
 
-                <p>
-                    عارف، يمكن الأيام بتعدي، والظروف بتتغير،
-                    وكل واحد فينا بيكون مشغول في حياته،
-                    بس فيه حاجات بتفضل ثابتة مهما حصل،
-                    ومن أهمها قيمة الناس اللي وجودها فرق معانا.
-                </p>
+                <span>وعلى هذا نجدد عهد الصداقة</span>
 
-                <p>
-                    أنا مش بكتب الكلام ده لمجرد تجديد عهد
-                    أو توثيق تاريخ، أنا بكتبه علشان أقولك
-                    إن صداقتنا بالنسبالي حاجة أعتز بيها،
-                    وإن وجودك في حياتي له تقديره ومكانته.
-                </p>
-
-                <p>
-                    خلينا دايمًا على عهدنا، نفضل صريحين مع بعض،
-                    نحترم بعض، ونكون سند لبعض وقت ما نحتاج.
-                    ولو الأيام شغلتنا أو المسافات بعدتنا،
-                    نفضل فاكرين إن العِشرة الحلوة عمرها ما
-                    كانت مرتبطة بكتر الكلام أو اللقاءات.
-                </p>
-
-                <p>
-                    وبمناسبة تجديد عهد صداقتنا،
-                    أتمنى إن السنين الجاية تكون مليانة خير
-                    ونجاحات وذكريات أجمل،
-                    وإننا نفضل دايمًا فاكرين إن فيه صداقة
-                    تستاهل نحافظ عليها.
-                </p>
-
-                <p class="letter-ending">
-                    صاحبك،
-                    <strong>مؤمن هشام القصاص ❤️</strong>
-                </p>
+                <strong>
+                    المودة والاحترام والذكريات الجميلة
+                </strong>
 
             </div>
 
 
-            <div class="document-details">
+            <div class="certificate-details">
 
-                <div>
-                    <span>تاريخ تحرير العهد</span>
-                    <strong id="docDate">---</strong>
+                <div class="detail-item">
+
+                    <span>تاريخ التحرير</span>
+
+                    <strong id="printDate">---</strong>
+
                 </div>
 
-                <div>
+                <div class="detail-item">
+
                     <span>بداية العهد</span>
-                    <strong id="docStart">---</strong>
+
+                    <strong id="printStart">---</strong>
+
                 </div>
 
-                <div>
+                <div class="detail-item">
+
                     <span>مدة التجديد</span>
-                    <strong id="docDuration">---</strong>
+
+                    <strong id="printDuration">---</strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>نهاية المدة</span>
+
+                    <strong id="printEnd">---</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="certificate-signatures">
+
+                <div>
+
+                    <span>صاحب العهد</span>
+
+                    <strong>مؤمن هشام القصاص</strong>
+
                 </div>
 
                 <div>
-                    <span>نهاية العهد</span>
-                    <strong id="docEnd">---</strong>
+
+                    <span>الصديق العزيز</span>
+
+                    <strong id="printFriend">---</strong>
+
                 </div>
 
             </div>
 
 
-            <div class="document-signatures">
+            <div class="certificate-footer">
 
-                <div class="signature">
-                    <span>الطرف الأول</span>
-                    <strong>مؤمن هشام القصاص</strong>
-                    <small>التوقيع</small>
-                    <div class="signature-line"></div>
-                </div>
+                <p>
+                    «ربنا يديم الود، ويكتب لنا دايمًا الخير»
+                </p>
 
-                <div class="signature">
-                    <span>الطرف الثاني</span>
-                    <strong id="docSignature">---</strong>
-                    <small>التوقيع</small>
-                    <div class="signature-line"></div>
-                </div>
-
-            </div>
-
-
-            <div class="document-footer">
-                <p>«بعض الصداقات لا تحتاج إلى وعود كثيرة، بل إلى قلوب صادقة»</p>
-                <span>تم تحرير هذه الوثيقة لتكون ذكرى جميلة بين صديقين.</span>
-            </div>
-
-            <div class="document-decoration bottom-decoration">
-                ❄ ✦ ❄
-            </div>
-
-        </div>
-
-
-        <!-- APPROVAL -->
-        <div class="approval-card">
-
-            <h3>تأكيد تجديد العهد</h3>
-
-            <p>
-                قبل استخراج الوثيقة، لازم الطرفين يوافقوا على تجديد العهد.
-            </p>
-
-            <label class="approval-option">
-                <input type="checkbox" id="firstApproval">
-                <span>أوافق أنا مؤمن هشام القصاص على تجديد العهد.</span>
-            </label>
-
-            <label class="approval-option">
-                <input type="checkbox" id="secondApproval">
-                <span id="secondApprovalText">
-                    أوافق أنا الطرف الثاني على تجديد العهد.
+                <span>
+                    ذكرى جميلة لعهد يستحق أن يبقى
                 </span>
-            </label>
 
-            <button class="main-button" id="approveBtn">
-                تأكيد الموافقة
-                <i class="fa-solid fa-check-circle"></i>
-            </button>
+            </div>
 
-            <p id="approvalStatus" class="approval-status"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- DOCUMENT ACTIONS -->
+
+    <div class="document-tools">
+
+        <div class="success-message">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            تم إنشاء وثيقة عهد الصداقة بنجاح
 
         </div>
 
 
-        <!-- ACTIONS -->
-        <div class="document-actions hidden" id="documentActions">
+        <button class="tool-button image-button" id="saveImage">
 
-            <button class="action-button download-btn" id="downloadBtn">
-                <i class="fa-solid fa-image"></i>
-                حفظ الوثيقة PNG
-            </button>
+            <i class="fa-solid fa-image"></i>
 
-            <button class="action-button print-btn" id="printBtn">
-                <i class="fa-solid fa-print"></i>
-                طباعة الوثيقة
-            </button>
+            حفظ الشهادة صورة
 
-            <button class="action-button restart-btn" id="restartBtn">
-                <i class="fa-solid fa-rotate-right"></i>
-                عهد جديد
-            </button>
-
-        </div>
-
-    </section>
+        </button>
 
 
-    <!-- Toast -->
-    <div id="toast"></div>
+        <button class="tool-button print-button" id="printCertificate">
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
+            <i class="fa-solid fa-print"></i>
+
+            طباعة الشهادة
+
+        </button>
+
+
+        <button class="tool-button restart-button" id="newAgreement">
+
+            <i class="fa-solid fa-rotate-right"></i>
+
+            إنشاء عهد جديد
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- TOAST -->
+
+<div id="toast"></div>
+
+
+<script src="script.js"></script>
 
 </body>
-                    </html>
+    </html>
