@@ -1,17 +1,21 @@
-const $ = (id) => document.getElementById(id);
-
-const today = new Date();
-const localToday = new Date(
-  today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
-
-$("agreementDate").value = localToday;
-$("startDate").value = localToday;
+const $ = id => document.getElementById(id);
 
 
-/* DURATION PHRASES */
+/* DEFAULT DATE */
 
-const durationData = {
+const now = new Date();
+
+const today = new Date(
+  now.getTime() - now.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
+
+$("agreementDate").value = today;
+$("startDate").value = today;
+
+
+/* DURATION DATA */
+
+const durations = {
   "1": {
     name: "سنة واحدة",
     phrase: "سنة جديدة، وذكريات أجمل، وعهد يستحق أن يتجدد."
@@ -29,7 +33,7 @@ const durationData = {
 
   "5": {
     name: "خمس سنوات",
-    phrase: "خمس سنوات، وذكريات لا تُقدر بثمن."
+    phrase: "خمس سنوات من الذكريات، وما زال الجميل قادمًا."
   },
 
   "10": {
@@ -47,13 +51,17 @@ const durationData = {
 /* DURATION PREVIEW */
 
 $("duration").addEventListener("change", function () {
-  const selected = durationData[this.value];
-
-  $("durationQuote").textContent = selected.phrase;
+  $("durationQuote").textContent =
+    durations[this.value].phrase;
 });
 
 
-/* DATE HELPERS */
+/* DATE FUNCTIONS */
+
+function readDate(value) {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
 
 function formatDate(date) {
   return new Intl.DateTimeFormat("ar-EG", {
@@ -63,81 +71,77 @@ function formatDate(date) {
   }).format(date);
 }
 
-function parseDate(value) {
-  const [year, month, day] = value.split("-").map(Number);
-  return new Date(year, month - 1, day);
-}
-
-function calculateEndDate(start, duration) {
+function getEndDate(start, duration) {
   if (duration === "open") {
     return "عهد مفتوح";
   }
 
-  const date = new Date(start);
-  const originalDay = date.getDate();
+  const end = new Date(start);
+  const originalDay = end.getDate();
 
-  date.setFullYear(date.getFullYear() + Number(duration));
+  end.setFullYear(
+    end.getFullYear() + Number(duration)
+  );
 
-  // معالجة التواريخ مثل 29 فبراير
-  if (date.getDate() !== originalDay) {
-    date.setDate(0);
+  if (end.getDate() !== originalDay) {
+    end.setDate(0);
   }
 
-  return formatDate(date);
+  return formatDate(end);
 }
 
-
-/* FIRST NAME */
-
-function getFirstName(fullName) {
+function firstName(fullName) {
   return fullName.trim().split(/\s+/)[0];
 }
 
 
-/* GENERATE CERTIFICATE */
+/* FORM SUBMISSION */
 
 $("promiseForm").addEventListener("submit", function (event) {
   event.preventDefault();
 
   const fullName = $("visitorName").value.trim();
-  const firstName = getFirstName(fullName);
-
   const agreementValue = $("agreementDate").value;
   const startValue = $("startDate").value;
-
-  const duration = $("duration").value;
-  const meaning = $("meaning").value.trim();
-  const personalMessage = $("personalMessage").value.trim();
 
   if (!fullName || !agreementValue || !startValue) {
     alert("من فضلك أكمل البيانات المطلوبة.");
     return;
   }
 
-  const agreementDate = parseDate(agreementValue);
-  const startDate = parseDate(startValue);
+  const name = firstName(fullName);
+  const agreementDate = readDate(agreementValue);
+  const startDate = readDate(startValue);
 
-  const selected = durationData[duration];
+  const duration = $("duration").value;
+  const selected = durations[duration];
 
-  $("certVisitor").textContent = firstName;
-  $("certSignatureVisitor").textContent = firstName;
+  const meaning = $("meaning").value.trim();
+  const message = $("personalMessage").value.trim();
 
-  $("certMeaning").textContent = meaning || "كلمات لا تكفي لوصف المكانة";
+  $("certVisitor").textContent = name;
+  $("certSignature").textContent = name;
 
-  $("certPersonalMessage").textContent =
-    personalMessage || "تظل بعض الكلمات في القلب حتى وإن لم تُكتب.";
+  $("certMeaning").textContent =
+    meaning || "مكانة لا تختصرها الكلمات";
+
+  $("certMessage").textContent =
+    message || "بعض المشاعر لا تحتاج إلى كلمات.";
 
   $("certDuration").textContent = selected.name;
   $("certPhrase").textContent = selected.phrase;
 
-  $("certAgreementDate").textContent = formatDate(agreementDate);
-  $("certStartDate").textContent = formatDate(startDate);
+  $("certAgreementDate").textContent =
+    formatDate(agreementDate);
 
-  $("certEndDate").textContent = calculateEndDate(startDate, duration);
+  $("certStartDate").textContent =
+    formatDate(startDate);
 
-  $("resultSection").classList.remove("hidden");
+  $("certEndDate").textContent =
+    getEndDate(startDate, duration);
 
   $("formSection").classList.add("hidden");
+  $("resultSection").classList.remove("hidden");
 
   window.scrollTo({
     top: 0,
@@ -159,47 +163,47 @@ $("editBtn").addEventListener("click", function () {
 });
 
 
-/* CERTIFICATE IMAGE */
+/* CREATE PNG */
 
-async function createCertificateImage() {
-  const certificate = $("certificate");
-
+async function createImage() {
   if (typeof html2canvas === "undefined") {
-    throw new Error("مكتبة إنشاء الصور لم يتم تحميلها.");
+    throw new Error("مكتبة الصور غير متاحة.");
   }
 
-  const canvas = await html2canvas(certificate, {
+  const image = $("certificate").querySelector("img");
+
+  if (!image.complete || !image.naturalWidth) {
+    throw new Error("صورة خلفية الشهادة لم يتم تحميلها.");
+  }
+
+  const canvas = await html2canvas($("certificate"), {
     scale: 2,
     useCORS: true,
     allowTaint: false,
-    backgroundColor: "#14243b",
+    backgroundColor: "#17253a",
     logging: false,
     imageTimeout: 20000
   });
 
   return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (!blob) {
-        reject(new Error("تعذر إنشاء صورة الشهادة."));
-        return;
-      }
-
-      resolve(blob);
+    canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error("فشل إنشاء الصورة."));
     }, "image/png");
   });
 }
 
 
-/* DOWNLOAD PNG */
+/* DOWNLOAD */
 
 $("downloadBtn").addEventListener("click", async function () {
   const button = this;
 
   try {
     button.disabled = true;
-    button.textContent = "جاري تجهيز الوثيقة...";
+    button.textContent = "جاري تجهيز الشهادة...";
 
-    const blob = await createCertificateImage();
+    const blob = await createImage();
 
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -211,31 +215,36 @@ $("downloadBtn").addEventListener("click", async function () {
     link.click();
     link.remove();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
 
   } catch (error) {
     console.error(error);
-    alert("تعذر حفظ الصورة. تأكد من تحميل الخلفية والاتصال بالإنترنت.");
+
+    alert(
+      "تعذر حفظ الشهادة. تأكد من تحميل صورة الخلفية، ثم حاول مرة أخرى."
+    );
 
   } finally {
     button.disabled = false;
-    button.innerHTML = "<span>↓</span> حفظ الوثيقة PNG";
+    button.innerHTML = "<span>↓</span> حفظ الوثيقة";
   }
 });
 
 
-/* WHATSAPP SHARE */
+/* WHATSAPP */
 
 $("whatsappBtn").addEventListener("click", async function () {
   const button = this;
 
-  const whatsappMessage = "عهد جديد || سنة جديدة ✨\n\nوثيقة عهد صداقة جديدة، تحمل الود والتقدير والذكريات الجميلة.";
+  const message =
+    "عهد جديد || سنة جديدة ✨\n\n" +
+    "وثيقة عهد جديدة، تحمل الود والتقدير والذكريات الجميلة.";
 
   try {
     button.disabled = true;
     button.textContent = "جاري تجهيز المشاركة...";
 
-    const blob = await createCertificateImage();
+    const blob = await createImage();
 
     const file = new File(
       [blob],
@@ -244,13 +253,13 @@ $("whatsappBtn").addEventListener("click", async function () {
     );
 
     if (
+      navigator.share &&
       navigator.canShare &&
-      navigator.canShare({ files: [file] }) &&
-      navigator.share
+      navigator.canShare({ files: [file] })
     ) {
       await navigator.share({
         title: "عهد جديد || سنة جديدة",
-        text: whatsappMessage,
+        text: message,
         files: [file]
       });
 
@@ -262,71 +271,80 @@ $("whatsappBtn").addEventListener("click", async function () {
       link.download = "عهد-جديد-سنة-جديدة.png";
       link.click();
 
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
 
-      const whatsappURL =
+      window.open(
         "https://wa.me/201229430939?text=" +
-        encodeURIComponent(whatsappMessage);
+        encodeURIComponent(message),
+        "_blank"
+      );
 
-      window.open(whatsappURL, "_blank");
-
-      alert("تم حفظ صورة الوثيقة. أرفق الصورة في محادثة واتساب قبل الإرسال.");
+      alert("تم حفظ الشهادة. أرفق الصورة في واتساب قبل إرسال الرسالة.");
     }
 
   } catch (error) {
     if (error.name !== "AbortError") {
       console.error(error);
-      alert("تعذرت المشاركة. جرّب حفظ الوثيقة أولًا.");
+      alert("تعذرت المشاركة. حاول حفظ الشهادة أولًا.");
     }
 
   } finally {
     button.disabled = false;
-    button.innerHTML = "<span>↗</span> مشاركة عبر واتساب";
+    button.innerHTML = "<span>↗</span> إرسال عبر واتساب";
   }
 });
 
 
-/* SNOW GENERATOR */
+/* SNOW */
 
 function createSnow() {
-  const layer = $("snowLayer");
-  const snowSymbols = ["•", "❄", "✧"];
+  const container = $("snowContainer");
+  const symbols = ["❄", "·", "✧"];
 
   for (let i = 0; i < 55; i++) {
-    const snow = document.createElement("span");
+    const element = document.createElement("span");
 
-    snow.className = "snowflake";
-    snow.textContent = snowSymbols[
-      Math.floor(Math.random() * snowSymbols.length)
-    ];
+    element.className = "snow";
+    element.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
-    snow.style.left = Math.random() * 100 + "%";
-    snow.style.fontSize = (5 + Math.random() * 10) + "px";
-    snow.style.animationDuration = (9 + Math.random() * 15) + "s";
-    snow.style.animationDelay = (Math.random() * -20) + "s";
+    element.style.left = Math.random() * 100 + "%";
+    element.style.fontSize =
+      (5 + Math.random() * 11) + "px";
 
-    layer.appendChild(snow);
+    element.style.animationDuration =
+      (10 + Math.random() * 17) + "s";
+
+    element.style.animationDelay =
+      (Math.random() * -20) + "s";
+
+    container.appendChild(element);
   }
 }
 
 
-/* ROSE PETALS GENERATOR */
+/* ROSE PETALS */
 
 function createPetals() {
-  const layer = $("petalLayer");
+  const container = $("petalContainer");
 
-  for (let i = 0; i < 13; i++) {
-    const petal = document.createElement("span");
+  for (let i = 0; i < 15; i++) {
+    const element = document.createElement("span");
 
-    petal.className = "petal";
-    petal.textContent = "✿";
+    element.className = "petal";
+    element.textContent = "✿";
 
-    petal.style.left = Math.random() * 100 + "%";
-    petal.style.fontSize = (9 + Math.random() * 9) + "px";
-    petal.style.animationDuration = (14 + Math.random() * 14) + "s";
-    petal.style.animationDelay = (Math.random() * -20) + "s";
+    element.style.left = Math.random() * 100 + "%";
+    element.style.fontSize =
+      (9 + Math.random() * 9) + "px";
 
-    layer.appendChild(petal);
+    element.style.animationDuration =
+      (14 + Math.random() * 18) + "s";
+
+    element.style.animationDelay =
+      (Math.random() * -20) + "s";
+
+    container.appendChild(element);
   }
 }
 
