@@ -1,45 +1,34 @@
-"use strict";
-
-/* =====================================
-   AHED SADAAQA
-   INTERACTION ENGINE
-===================================== */
-
-const $ = (selector) => document.querySelector(selector);
-
-const $$ = (selector) => [...document.querySelectorAll(selector)];
+/* =========================
+   FRIENDSHIP COVENANT
+   MAIN JAVASCRIPT
+========================= */
 
 
-/* STATE */
+/* ELEMENTS */
 
-let currentScene = "intro";
+const $ = (id) => document.getElementById(id);
 
-let selectedDuration = "";
+const screens = [
+    "loginScreen",
+    "welcomeScreen",
+    "formScreen",
+    "documentScreen"
+];
 
-let isSigned = false;
-
-let soundEnabled = false;
-
-let audioContext = null;
+let currentFriend = "";
 
 
-/* =====================================
-   NAVIGATION
-===================================== */
+/* =========================
+   SCREEN NAVIGATION
+========================= */
 
-function goTo(sceneId) {
+function showScreen(screenId) {
 
-    const current = $("#" + currentScene);
+    screens.forEach(id => {
+        $(id).classList.remove("active");
+    });
 
-    const next = $("#" + sceneId);
-
-    if (!current || !next || current === next) return;
-
-    current.classList.remove("active");
-
-    next.classList.add("active");
-
-    currentScene = sceneId;
+    $(screenId).classList.add("active");
 
     window.scrollTo({
         top: 0,
@@ -49,624 +38,508 @@ function goTo(sceneId) {
 }
 
 
-/* =====================================
-   SOUND ENGINE
-===================================== */
+/* =========================
+   TOAST
+========================= */
 
-function playTone(frequency = 440, duration = .15) {
+function showToast(message) {
 
-    if (!soundEnabled) return;
+    const toast = $("toast");
 
-    try {
-
-        audioContext ||= new (
-            window.AudioContext ||
-            window.webkitAudioContext
-        )();
-
-        if (audioContext.state === "suspended") {
-            audioContext.resume();
-        }
-
-        const oscillator = audioContext.createOscillator();
-
-        const gain = audioContext.createGain();
-
-        oscillator.type = "sine";
-
-        oscillator.frequency.value = frequency;
-
-        gain.gain.setValueAtTime(
-            .035,
-            audioContext.currentTime
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            .001,
-            audioContext.currentTime + duration
-        );
-
-        oscillator.connect(gain);
-
-        gain.connect(audioContext.destination);
-
-        oscillator.start();
-
-        oscillator.stop(
-            audioContext.currentTime + duration
-        );
-
-    } catch (error) {
-
-        console.error(error);
-
-    }
-
-}
-
-
-function playSuccess() {
-
-    playTone(523, .2);
-
-    setTimeout(() => playTone(659, .2), 140);
-
-    setTimeout(() => playTone(784, .4), 280);
-
-}
-
-
-/* AUDIO TOGGLE */
-
-$("#audioToggle").addEventListener("click", async () => {
-
-    soundEnabled = !soundEnabled;
-
-    $("#audioToggle").textContent =
-        soundEnabled ? "♪" : "♫";
-
-    if (soundEnabled) {
-
-        audioContext ||= new (
-            window.AudioContext ||
-            window.webkitAudioContext
-        )();
-
-        await audioContext.resume();
-
-        playSuccess();
-
-    }
-
-});
-
-
-/* =====================================
-   HAPTIC FEEDBACK
-===================================== */
-
-function vibrate(pattern = 35) {
-
-    if ("vibrate" in navigator) {
-
-        navigator.vibrate(pattern);
-
-    }
-
-}
-
-
-/* =====================================
-   INTRO
-===================================== */
-
-$("#start").addEventListener("click", () => {
-
-    playTone(550);
-
-    vibrate(45);
-
-    goTo("letterScene");
-
-});
-
-
-/* =====================================
-   ENVELOPE
-===================================== */
-
-let envelopeOpened = false;
-
-$("#envelope").addEventListener("click", () => {
-
-    if (envelopeOpened) return;
-
-    envelopeOpened = true;
-
-    $("#envelope").classList.add("open");
-
-    playTone(350, .3);
-
-    vibrate([40, 30, 60]);
-
-    makePetals();
+    toast.textContent = message;
+    toast.classList.add("show");
 
     setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
 
-        goTo("contractScene");
-
-    }, 1900);
-
-});
+}
 
 
-/* =====================================
-   ROSE PETALS
-===================================== */
+/* =========================
+   SNOW ANIMATION
+========================= */
 
-function makePetals() {
+function createSnow() {
 
-    const container = $("#petals");
+    const container = $("snow-container");
 
-    const symbols = ["✿", "❀", "❁", "✽"];
+    for (let i = 0; i < 35; i++) {
 
-    for (let i = 0; i < 40; i++) {
+        const snow = document.createElement("span");
 
-        const petal = document.createElement("span");
+        snow.className = "snowflake";
+        snow.innerHTML = "❄";
 
-        petal.textContent =
-            symbols[Math.floor(Math.random() * symbols.length)];
+        snow.style.left = Math.random() * 100 + "%";
 
-        petal.style.position = "absolute";
+        snow.style.fontSize =
+            (Math.random() * 12 + 8) + "px";
 
-        petal.style.left =
-            Math.random() * 100 + "%";
+        snow.style.animationDuration =
+            (Math.random() * 10 + 8) + "s";
 
-        petal.style.top = "-30px";
+        snow.style.animationDelay =
+            (Math.random() * 10) + "s";
 
-        petal.style.color =
-            Math.random() > .5 ? "#d5b77d" : "#a9c9a5";
+        container.appendChild(snow);
 
-        petal.style.fontSize =
-            10 + Math.random() * 15 + "px";
+    }
 
-        container.appendChild(petal);
+}
 
-        const animation = petal.animate(
 
+/* =========================
+   PETALS / FLOWERS
+========================= */
+
+function createFlowers() {
+
+    const flowers = ["🌹", "🌸", "❄️", "🌷", "✿"];
+
+    for (let i = 0; i < 30; i++) {
+
+        const flower = document.createElement("div");
+
+        flower.textContent =
+            flowers[Math.floor(Math.random() * flowers.length)];
+
+        flower.style.position = "fixed";
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.top = "-50px";
+
+        flower.style.fontSize =
+            (Math.random() * 15 + 15) + "px";
+
+        flower.style.zIndex = "20";
+        flower.style.pointerEvents = "none";
+
+        document.body.appendChild(flower);
+
+        const duration = Math.random() * 4000 + 4000;
+
+        flower.animate(
             [
                 {
                     transform: "translateY(0) rotate(0deg)",
-                    opacity: 0
-                },
-                {
-                    opacity: .9
+                    opacity: 1
                 },
                 {
                     transform:
-                        `translate(${Math.random() * 180 - 90}px,${window.innerHeight}px) rotate(${Math.random() * 800}deg)`,
+                        `translateY(${window.innerHeight + 100}px) rotate(360deg)`,
                     opacity: 0
                 }
             ],
-
             {
-                duration: 2800 + Math.random() * 2500,
-                easing: "ease-in-out",
-                fill: "forwards"
+                duration: duration,
+                easing: "linear"
             }
-
         );
 
-        animation.onfinish = () => petal.remove();
+        setTimeout(() => flower.remove(), duration);
 
     }
 
 }
 
 
-/* =====================================
+/* =========================
+   LOGIN
+========================= */
+
+$("loginBtn").addEventListener("click", function () {
+
+    const name = $("visitorName").value.trim();
+
+    if (!name) {
+        showToast("اكتب اسمك الأول ❤️");
+        $("visitorName").focus();
+        return;
+    }
+
+    currentFriend = name;
+
+    $("welcomeName").textContent = name;
+    $("friendName").value = name;
+
+    showScreen("welcomeScreen");
+
+    createFlowers();
+
+});
+
+
+$("visitorName").addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter") {
+        $("loginBtn").click();
+    }
+
+});
+
+
+/* =========================
+   WELCOME
+========================= */
+
+$("startBtn").addEventListener("click", function () {
+
+    showScreen("formScreen");
+
+});
+
+
+/* =========================
+   DATE HELPERS
+========================= */
+
+function formatDate(dateString) {
+
+    if (!dateString) return "---";
+
+    const date = new Date(dateString + "T12:00:00");
+
+    return new Intl.DateTimeFormat("ar-EG", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    }).format(date);
+
+}
+
+
+function addYears(dateString, years) {
+
+    if (!dateString || !years) return "";
+
+    const date = new Date(dateString + "T12:00:00");
+
+    const originalDay = date.getDate();
+
+    date.setFullYear(date.getFullYear() + years);
+
+    // Handle leap day and shorter months.
+    if (date.getDate() !== originalDay) {
+        date.setDate(0);
+    }
+
+    const year = date.getFullYear();
+
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+/* =========================
+   INITIAL DATES
+========================= */
+
+const today = new Date();
+
+const todayString = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
+
+$("agreementDate").value = todayString;
+$("startDate").value = todayString;
+
+
+/* =========================
    DURATION
-===================================== */
+========================= */
 
-const durationMessages = {
+$("duration").addEventListener("change", function () {
 
-    "سنة واحدة":
-        "سنة بس؟ إنت متأكد؟ ❤️",
+    const custom = this.value === "custom";
 
-    "خمس سنوات":
-        "خمس سنين من الذكريات والوفاء.",
-
-    "عشر سنوات":
-        "عشر سنين ولسه الود مكمل.",
-
-    "إلى الأبد":
-        "قرار حكيم يا غالي.. بعض العهود لا تنتهي."
-
-};
-
-
-$$(".duration-list button").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        selectedDuration = button.dataset.value;
-
-        $$(".duration-list button").forEach(item => {
-
-            item.classList.remove("selected");
-
-        });
-
-        button.classList.add("selected");
-
-        $("#durationHint").textContent =
-            durationMessages[selectedDuration];
-
-        playTone(650, .1);
-
-        vibrate(20);
-
-    });
-
-});
-
-
-/* =====================================
-   FORM VALIDATION
-===================================== */
-
-$("#toFingerprint").addEventListener("click", () => {
-
-    const name = $("#friendName").value.trim();
-
-    const error = $("#formError");
-
-    error.textContent = "";
-
-    if (name.length < 2) {
-
-        error.textContent =
-            "اكتب اسمك الأول يا غالي.";
-
-        $("#friendName").focus();
-
-        return;
-
-    }
-
-    if (!selectedDuration) {
-
-        error.textContent =
-            "اختار مدة العهد قبل ما تكمل.";
-
-        return;
-
-    }
-
-    playTone(600);
-
-    goTo("signatureScene");
-
-});
-
-
-/* =====================================
-   SIGNATURE
-===================================== */
-
-$("#signButton").addEventListener("click", () => {
-
-    if (isSigned) return;
-
-    isSigned = true;
-
-    const status = $("#signStatus");
-
-    status.textContent = "جاري توثيق عهد الصداقة...";
-
-    $("#signButton").animate(
-
-        [
-            { transform: "scale(1)" },
-            { transform: "scale(1.13)" },
-            { transform: "scale(1)" }
-        ],
-
-        {
-            duration: 700,
-            easing: "ease-out"
-        }
-
+    $("customDurationBox").classList.toggle(
+        "hidden",
+        !custom
     );
 
-    vibrate([40, 40, 100]);
-
-    playSuccess();
-
-    setTimeout(() => {
-
-        createCertificate();
-
-        status.textContent =
-            "تم توثيق العهد بنجاح ❤️";
-
-    }, 900);
-
-    setTimeout(() => {
-
-        goTo("finalScene");
-
-    }, 1700);
+    calculateEndDate();
 
 });
 
 
-/* =====================================
-   CREATE CERTIFICATE
-===================================== */
+function getDuration() {
 
-function createCertificate() {
+    if ($("duration").value === "custom") {
 
-    const name = $("#friendName").value.trim();
+        const customValue = Number(
+            $("customDuration").value
+        );
 
-    const message = $("#friendMessage").value.trim();
-
-    $("#resultName").textContent = name;
-
-    $("#resultMessage").textContent =
-        message || "ربنا يديم الود والمحبة بيننا.";
-
-    $("#resultDuration").textContent =
-        "مدة العهد: " + selectedDuration;
-
-    const date = new Intl.DateTimeFormat(
-        "ar-EG",
-        {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
+        if (
+            !Number.isInteger(customValue) ||
+            customValue < 1 ||
+            customValue > 50
+        ) {
+            return null;
         }
-    ).format(new Date());
 
-    $("#resultDate").textContent =
-        "تاريخ توثيق العهد: " + date;
+        return customValue;
+
+    }
+
+    return Number($("duration").value);
 
 }
 
 
-/* =====================================
-   SAVE PNG
-===================================== */
+function calculateEndDate() {
 
-$("#download").addEventListener("click", async () => {
+    const start = $("startDate").value;
 
-    const button = $("#download");
+    const years = getDuration();
 
-    const status = $("#downloadStatus");
+    if (!start || !years) {
+        $("endDate").value = "";
+        return;
+    }
 
-    button.disabled = true;
+    $("endDate").value = addYears(start, years);
 
-    status.textContent =
-        "جاري تجهيز صورة العهد...";
+}
+
+
+$("startDate").addEventListener(
+    "change",
+    calculateEndDate
+);
+
+$("customDuration").addEventListener(
+    "input",
+    calculateEndDate
+);
+
+
+/* =========================
+   CREATE DOCUMENT
+========================= */
+
+$("createBtn").addEventListener("click", function () {
+
+    const friend = $("friendName").value.trim();
+
+    const agreementDate = $("agreementDate").value;
+
+    const startDate = $("startDate").value;
+
+    const duration = getDuration();
+
+    if (!friend) {
+        showToast("اكتب اسم الصديق ❤️");
+        return;
+    }
+
+    if (!agreementDate || !startDate) {
+        showToast("راجع التواريخ من فضلك");
+        return;
+    }
+
+    if (agreementDate < startDate) {
+        showToast("تاريخ تحرير العهد لا يمكن أن يسبق بدايته");
+        return;
+    }
+
+    if (!duration) {
+        showToast("حدد مدة التجديد بشكل صحيح");
+        return;
+    }
+
+    currentFriend = friend;
+
+    const endDate = addYears(startDate, duration);
+
+    if (!endDate) {
+        showToast("حدث خطأ في حساب التاريخ");
+        return;
+    }
+
+    $("endDate").value = endDate;
+
+    /* Fill Document */
+
+    $("docFriendName").textContent = friend;
+
+    $("docSignature").textContent = friend;
+
+    $("docDate").textContent =
+        formatDate(agreementDate);
+
+    $("docStart").textContent =
+        formatDate(startDate);
+
+    $("docEnd").textContent =
+        formatDate(endDate);
+
+    $("docDuration").textContent =
+        duration + (duration === 1 ? " سنة" : " سنوات");
+
+    $("secondApprovalText").textContent =
+        `أوافق أنا ${friend} على تجديد عهد الصداقة.`;
+
+    /* Reset Approvals */
+
+    $("firstApproval").checked = false;
+    $("secondApproval").checked = false;
+
+    $("approvalStatus").textContent = "";
+
+    $("documentActions").classList.add("hidden");
+
+    showScreen("documentScreen");
+
+    createFlowers();
+
+});
+
+
+/* =========================
+   APPROVAL
+========================= */
+
+$("approveBtn").addEventListener("click", function () {
+
+    const first = $("firstApproval").checked;
+
+    const second = $("secondApproval").checked;
+
+    if (!first || !second) {
+
+        showToast("لازم موافقة الطرفين أولاً ❤️");
+
+        return;
+
+    }
+
+    $("approvalStatus").textContent =
+        "تم تأكيد الموافقة على تجديد العهد بنجاح ❤️";
+
+    $("approvalStatus").style.color = "#c8f5df";
+
+    $("documentActions").classList.remove("hidden");
+
+    createFlowers();
+
+    showToast("مبروك! تم تجديد عهد الصداقة 🌹");
+
+});
+
+
+/* =========================
+   DOWNLOAD PNG
+========================= */
+
+$("downloadBtn").addEventListener("click", async function () {
+
+    const documentPage = $("documentPage");
+
+    const originalText = this.innerHTML;
+
+    this.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> جاري تجهيز الصورة...';
+
+    this.disabled = true;
 
     try {
 
-        if (!window.html2canvas) {
-
-            throw new Error("Export library not loaded");
-
+        if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
         }
 
-        await document.fonts.ready;
-
-        const card = $("#finalCard");
-
-        const canvas = await html2canvas(card, {
-
-            scale: 3,
-
-            useCORS: true,
-
-            allowTaint: false,
-
-            backgroundColor: "#ddc9a4",
-
-            logging: false,
-
-            imageTimeout: 15000
-
-        });
-
-        const blob = await new Promise(resolve => {
-
-            canvas.toBlob(resolve, "image/png");
-
-        });
-
-        if (!blob) {
-
-            throw new Error("PNG export failed");
-
-        }
-
-        const url = URL.createObjectURL(blob);
+        const canvas = await html2canvas(
+            documentPage,
+            {
+                scale: 3,
+                useCORS: true,
+                backgroundColor: "#ffffff",
+                logging: false
+            }
+        );
 
         const link = document.createElement("a");
 
-        const name = $("#friendName").value
-            .trim()
-            .replace(/[\\/:*?"<>|]/g, "-");
-
-        link.href = url;
-
         link.download =
-            `عهد-صداقة-${name || "صديق"}.png`;
+            "عهد-الصداقة-" + currentFriend + ".png";
 
-        document.body.appendChild(link);
+        link.href = canvas.toDataURL("image/png");
 
         link.click();
 
-        link.remove();
-
-        setTimeout(() => {
-
-            URL.revokeObjectURL(url);
-
-        }, 3000);
-
-        status.textContent =
-            "تم تجهيز صورة العهد بنجاح ❤️";
-
-        playSuccess();
+        showToast("تم تجهيز وثيقة العهد بنجاح ❤️");
 
     } catch (error) {
 
         console.error(error);
 
-        status.textContent =
-            "تعذر إنشاء الصورة. تحقق من تحميل مكتبة الحفظ والصور.";
-
-    } finally {
-
-        button.disabled = false;
+        showToast("تعذر حفظ الصورة. جرب الطباعة بدلاً منها.");
 
     }
 
-});
-
-
-/* =====================================
-   RESTART
-===================================== */
-
-$("#restart").addEventListener("click", () => {
-
-    window.location.reload();
+    this.innerHTML = originalText;
+    this.disabled = false;
 
 });
 
 
-/* =====================================
-   PARTICLE ENGINE
-===================================== */
+/* =========================
+   PRINT
+========================= */
 
-const canvas = $("#stars");
+$("printBtn").addEventListener("click", function () {
 
-const ctx = canvas.getContext("2d");
+    window.print();
 
-let particles = [];
-
-function resizeCanvas() {
-
-    const ratio = Math.min(
-        window.devicePixelRatio || 1,
-        2
-    );
-
-    canvas.width = innerWidth * ratio;
-
-    canvas.height = innerHeight * ratio;
-
-    ctx.setTransform(
-        ratio,
-        0,
-        0,
-        ratio,
-        0,
-        0
-    );
-
-    particles = Array.from(
-        { length: 90 },
-
-        () => ({
-
-            x: Math.random() * innerWidth,
-
-            y: Math.random() * innerHeight,
-
-            size: Math.random() * 1.5 + .3,
-
-            speed: Math.random() * .35 + .08,
-
-            opacity: Math.random() * .5 + .15,
-
-            phase: Math.random() * 6
-
-        })
-
-    );
-
-}
+});
 
 
-function renderStars() {
+/* =========================
+   NEW AGREEMENT
+========================= */
 
-    ctx.clearRect(
-        0,
-        0,
-        innerWidth,
-        innerHeight
-    );
+$("restartBtn").addEventListener("click", function () {
 
-    particles.forEach(p => {
+    $("visitorName").value = "";
 
-        p.y -= p.speed;
+    $("friendName").value = "";
 
-        p.phase += .02;
+    $("agreementDate").value = todayString;
 
-        if (p.y < 0) {
+    $("startDate").value = todayString;
 
-            p.y = innerHeight;
+    $("duration").value = "1";
 
-            p.x = Math.random() * innerWidth;
+    $("customDuration").value = "";
 
-        }
+    $("customDurationBox").classList.add("hidden");
 
-        const alpha =
-            p.opacity * (.7 + Math.sin(p.phase) * .3);
+    calculateEndDate();
 
-        ctx.beginPath();
+    currentFriend = "";
 
-        ctx.arc(
-            p.x,
-            p.y,
-            p.size,
-            0,
-            Math.PI * 2
-        );
+    showScreen("loginScreen");
 
-        ctx.fillStyle =
-            `rgba(213,183,125,${alpha})`;
+    showToast("جاهزين لعهد جديد؟ ❤️");
 
-        ctx.shadowBlur = 8;
-
-        ctx.shadowColor = "#d5b77d";
-
-        ctx.fill();
-
-    });
-
-    requestAnimationFrame(renderStars);
-
-}
+});
 
 
-window.addEventListener("resize", resizeCanvas);
+/* =========================
+   START WEBSITE
+========================= */
 
-resizeCanvas();
+createSnow();
 
-renderStars();
-
-
-/* =====================================
-   INITIALIZATION
-===================================== */
+calculateEndDate();
 
 console.log(
-    "AHED SADAAQA — MOAMEN ELKASSAS"
-);
-
-console.log(
-    "All interactive systems initialized."
+    "Friendship Covenant Website Loaded Successfully ❄️"
 );
