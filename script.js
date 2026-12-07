@@ -1,349 +1,335 @@
-const $ = id => document.getElementById(id);
-
-let currentData = null;
+const $ = (id) => document.getElementById(id);
 
 const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
 
-function toDateInput(date) {
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0")
-  ].join("-");
-}
-
-$("agreementDate").value = toDateInput(today);
-$("startDate").value = toDateInput(today);
+$("agreementDate").value = localToday;
+$("startDate").value = localToday;
 
 
-/* عرض التاريخ بالعربية */
+/* DURATION PHRASES */
 
-function formatDate(value) {
-  const date = new Date(value + "T12:00:00");
+const durationData = {
+  "1": {
+    name: "سنة واحدة",
+    phrase: "سنة جديدة، وذكريات أجمل، وعهد يستحق أن يتجدد."
+  },
 
+  "2": {
+    name: "سنتان",
+    phrase: "عامان من الود، والقادم يحمل أجمل الحكايات."
+  },
+
+  "3": {
+    name: "ثلاث سنوات",
+    phrase: "ثلاثة أعوام من التقدير، وما زال للعهد بقية."
+  },
+
+  "5": {
+    name: "خمس سنوات",
+    phrase: "خمس سنوات، وذكريات لا تُقدر بثمن."
+  },
+
+  "10": {
+    name: "عشر سنوات",
+    phrase: "عشر سنوات، والعهد لا يشيخ."
+  },
+
+  "open": {
+    name: "عهد مفتوح",
+    phrase: "اختيار لا تحدّه السنوات، وعهد يمتد للعمر."
+  }
+};
+
+
+/* DURATION PREVIEW */
+
+$("duration").addEventListener("change", function () {
+  const selected = durationData[this.value];
+
+  $("durationQuote").textContent = selected.phrase;
+});
+
+
+/* DATE HELPERS */
+
+function formatDate(date) {
   return new Intl.DateTimeFormat("ar-EG", {
-    day: "numeric",
+    year: "numeric",
     month: "long",
-    year: "numeric"
+    day: "numeric"
   }).format(date);
 }
 
+function parseDate(value) {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
 
-/* استخراج الاسم الأول */
+function calculateEndDate(start, duration) {
+  if (duration === "open") {
+    return "عهد مفتوح";
+  }
+
+  const date = new Date(start);
+  const originalDay = date.getDate();
+
+  date.setFullYear(date.getFullYear() + Number(duration));
+
+  // معالجة التواريخ مثل 29 فبراير
+  if (date.getDate() !== originalDay) {
+    date.setDate(0);
+  }
+
+  return formatDate(date);
+}
+
+
+/* FIRST NAME */
 
 function getFirstName(fullName) {
   return fullName.trim().split(/\s+/)[0];
 }
 
 
-/* حساب نهاية المدة */
+/* GENERATE CERTIFICATE */
 
-function calculateEndDate(start, duration) {
+$("promiseForm").addEventListener("submit", function (event) {
+  event.preventDefault();
 
-  if (duration === "life") {
-    return "عهد مفتوح";
-  }
-
-  const date = new Date(start + "T12:00:00");
-
-  date.setFullYear(
-    date.getFullYear() + Number(duration)
-  );
-
-  return formatDate(toDateInput(date));
-}
-
-
-/* اسم المدة */
-
-function durationText(value) {
-
-  const options = {
-    "1": "سنة واحدة",
-    "2": "سنتان",
-    "3": "ثلاث سنوات",
-    "5": "خمس سنوات",
-    "10": "عشر سنوات",
-    "life": "عهد مفتوح"
-  };
-
-  return options[value] || value;
-}
-
-
-/* التنبيه */
-
-function showToast(message) {
-
-  const toast = $("toast");
-
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2800);
-
-}
-
-
-/* رسالة العهد */
-
-function createMessage(name) {
-
-  return `إلى ${name}،
-
-العهد ده مش مجرد كلمات مكتوبة في وثيقة، لكنه رسالة تقدير وذكرى جميلة.
-
-سعيد إننا بنوثق مع بعض عهدًا أساسه الود والاحترام والصدق، وإن كل واحد فينا يتمنى للتاني الخير والنجاح.
-
-أتمنى تفضل الأيام شايلة لينا ذكريات طيبة، وتفضل المعاملة الحسنة والتقدير موجودين مهما اختلفت الظروف.
-
-خليك دايمًا فخور بنفسك، ومكمل طريقك نحو كل حاجة جميلة تستحقها.
-
-العهد بينا إننا نحافظ على الود، ونحترم بعض، ونفضل نتمنى الخير لبعض من القلب.
-
-بكل التقدير،
-مؤمن هشام القصاص.`;
-
-}
-
-
-/* إنشاء الوثيقة */
-
-function createCertificate() {
-
-  const fullName = $("friendName").value.trim();
+  const fullName = $("visitorName").value.trim();
   const firstName = getFirstName(fullName);
 
-  const agreementDate = $("agreementDate").value;
-  const startDate = $("startDate").value;
+  const agreementValue = $("agreementDate").value;
+  const startValue = $("startDate").value;
+
   const duration = $("duration").value;
+  const meaning = $("meaning").value.trim();
+  const personalMessage = $("personalMessage").value.trim();
 
-  if (firstName.length < 2) {
-    showToast("من فضلك اكتب اسمك.");
-    $("friendName").focus();
+  if (!fullName || !agreementValue || !startValue) {
+    alert("من فضلك أكمل البيانات المطلوبة.");
     return;
   }
 
-  if (!agreementDate || !startDate) {
-    showToast("من فضلك أدخل التواريخ.");
-    return;
-  }
+  const agreementDate = parseDate(agreementValue);
+  const startDate = parseDate(startValue);
 
-  if (startDate < agreementDate) {
-    showToast("تاريخ بداية العهد لا يسبق تاريخ تحريره.");
-    return;
-  }
+  const selected = durationData[duration];
 
-  currentData = {
-    firstName,
-    agreementDate,
-    startDate,
-    duration
-  };
+  $("certVisitor").textContent = firstName;
+  $("certSignatureVisitor").textContent = firstName;
 
-  $("certificateName").textContent = firstName;
-  $("signatureName").textContent = firstName;
+  $("certMeaning").textContent = meaning || "كلمات لا تكفي لوصف المكانة";
 
-  $("certificateMessage").textContent =
-    createMessage(firstName);
+  $("certPersonalMessage").textContent =
+    personalMessage || "تظل بعض الكلمات في القلب حتى وإن لم تُكتب.";
 
-  $("outputAgreementDate").textContent =
-    formatDate(agreementDate);
+  $("certDuration").textContent = selected.name;
+  $("certPhrase").textContent = selected.phrase;
 
-  $("outputStartDate").textContent =
-    formatDate(startDate);
+  $("certAgreementDate").textContent = formatDate(agreementDate);
+  $("certStartDate").textContent = formatDate(startDate);
 
-  $("outputDuration").textContent =
-    durationText(duration);
+  $("certEndDate").textContent = calculateEndDate(startDate, duration);
 
-  $("outputEndDate").textContent =
-    calculateEndDate(startDate, duration);
+  $("resultSection").classList.remove("hidden");
 
-  $("formScreen").classList.add("hidden");
-  $("resultScreen").classList.remove("hidden");
+  $("formSection").classList.add("hidden");
 
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
-
-}
-
-
-/* إنشاء الوثيقة */
-
-$("createBtn").addEventListener("click", createCertificate);
-
-
-/* العودة للتعديل */
-
-$("editBtn").addEventListener("click", () => {
-
-  $("resultScreen").classList.add("hidden");
-  $("formScreen").classList.remove("hidden");
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
 });
 
 
-/* تجهيز الصورة */
+/* EDIT */
 
-async function generateImage() {
+$("editBtn").addEventListener("click", function () {
+  $("resultSection").classList.add("hidden");
+  $("formSection").classList.remove("hidden");
 
-  if (!currentData) {
-    throw new Error("No certificate data");
-  }
+  window.scrollTo({
+    top: $("formSection").offsetTop - 20,
+    behavior: "smooth"
+  });
+});
 
-  if (typeof html2canvas === "undefined") {
-    throw new Error("html2canvas is not loaded");
-  }
 
-  if (document.fonts && document.fonts.ready) {
-    await document.fonts.ready;
-  }
+/* CERTIFICATE IMAGE */
 
+async function createCertificateImage() {
   const certificate = $("certificate");
 
-  return await html2canvas(certificate, {
+  if (typeof html2canvas === "undefined") {
+    throw new Error("مكتبة إنشاء الصور لم يتم تحميلها.");
+  }
+
+  const canvas = await html2canvas(certificate, {
     scale: 2,
-    width: 1123,
-    height: 794,
-    windowWidth: 1200,
     useCORS: true,
     allowTaint: false,
-    backgroundColor: "#17243a",
-    logging: false
+    backgroundColor: "#14243b",
+    logging: false,
+    imageTimeout: 20000
   });
 
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        reject(new Error("تعذر إنشاء صورة الشهادة."));
+        return;
+      }
+
+      resolve(blob);
+    }, "image/png");
+  });
 }
 
 
-/* تنزيل PNG */
+/* DOWNLOAD PNG */
 
-async function downloadCertificate() {
-
-  const button = $("downloadBtn");
-
-  button.disabled = true;
-  button.textContent = "جاري تجهيز الصورة...";
+$("downloadBtn").addEventListener("click", async function () {
+  const button = this;
 
   try {
+    button.disabled = true;
+    button.textContent = "جاري تجهيز الوثيقة...";
 
-    const canvas = await generateImage();
-
-    const blob = await new Promise(resolve => {
-      canvas.toBlob(resolve, "image/png");
-    });
-
-    if (!blob) {
-      throw new Error("Image generation failed");
-    }
+    const blob = await createCertificateImage();
 
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = `عهد-الصداقة-${currentData.firstName}.png`;
+    link.download = "عهد-جديد-سنة-جديدة.png";
 
     document.body.appendChild(link);
     link.click();
     link.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-
-    showToast("تم حفظ وثيقة العهد بنجاح.");
+    URL.revokeObjectURL(url);
 
   } catch (error) {
-
     console.error(error);
-
-    showToast("تعذر إنشاء الصورة. تحقق من تحميل الخلفية والإنترنت.");
+    alert("تعذر حفظ الصورة. تأكد من تحميل الخلفية والاتصال بالإنترنت.");
 
   } finally {
-
     button.disabled = false;
-    button.textContent = "↓ حفظ الوثيقة صورة";
-
+    button.innerHTML = "<span>↓</span> حفظ الوثيقة PNG";
   }
-
-}
-
-$("downloadBtn").addEventListener("click", downloadCertificate);
+});
 
 
-/* مشاركة الوثيقة */
+/* WHATSAPP SHARE */
 
-$("whatsappBtn").addEventListener("click", async () => {
+$("whatsappBtn").addEventListener("click", async function () {
+  const button = this;
 
-  const button = $("whatsappBtn");
-
-  button.disabled = true;
-  button.textContent = "جاري تجهيز المشاركة...";
+  const whatsappMessage = "عهد جديد || سنة جديدة ✨\n\nوثيقة عهد صداقة جديدة، تحمل الود والتقدير والذكريات الجميلة.";
 
   try {
+    button.disabled = true;
+    button.textContent = "جاري تجهيز المشاركة...";
 
-    const canvas = await generateImage();
-
-    const blob = await new Promise(resolve => {
-      canvas.toBlob(resolve, "image/png");
-    });
-
-    if (!blob) {
-      throw new Error("Image generation failed");
-    }
+    const blob = await createCertificateImage();
 
     const file = new File(
       [blob],
-      `عهد-الصداقة-${currentData.firstName}.png`,
+      "عهد-جديد-سنة-جديدة.png",
       { type: "image/png" }
     );
-
-    const message =
-      `السلام عليكم، دي وثيقة تجديد عهد الصداقة الخاصة بي مع مؤمن هشام القصاص.`;
 
     if (
       navigator.canShare &&
       navigator.canShare({ files: [file] }) &&
       navigator.share
     ) {
-
       await navigator.share({
-        files: [file],
-        title: "وثيقة عهد الصداقة",
-        text: message
+        title: "عهد جديد || سنة جديدة",
+        text: whatsappMessage,
+        files: [file]
       });
 
     } else {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "عهد-جديد-سنة-جديدة.png";
+      link.click();
+
+      URL.revokeObjectURL(url);
 
       const whatsappURL =
         "https://wa.me/201229430939?text=" +
-        encodeURIComponent(message);
+        encodeURIComponent(whatsappMessage);
 
       window.open(whatsappURL, "_blank");
 
-      showToast("احفظ صورة الوثيقة ثم أرفقها في محادثة واتساب.");
-
+      alert("تم حفظ صورة الوثيقة. أرفق الصورة في محادثة واتساب قبل الإرسال.");
     }
 
   } catch (error) {
-
     if (error.name !== "AbortError") {
       console.error(error);
-      showToast("تعذرت المشاركة. جرّب حفظ الصورة أولًا.");
+      alert("تعذرت المشاركة. جرّب حفظ الوثيقة أولًا.");
     }
 
   } finally {
-
     button.disabled = false;
-    button.textContent = "مشاركة عبر واتساب";
-
+    button.innerHTML = "<span>↗</span> مشاركة عبر واتساب";
   }
-
 });
+
+
+/* SNOW GENERATOR */
+
+function createSnow() {
+  const layer = $("snowLayer");
+  const snowSymbols = ["•", "❄", "✧"];
+
+  for (let i = 0; i < 55; i++) {
+    const snow = document.createElement("span");
+
+    snow.className = "snowflake";
+    snow.textContent = snowSymbols[
+      Math.floor(Math.random() * snowSymbols.length)
+    ];
+
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.fontSize = (5 + Math.random() * 10) + "px";
+    snow.style.animationDuration = (9 + Math.random() * 15) + "s";
+    snow.style.animationDelay = (Math.random() * -20) + "s";
+
+    layer.appendChild(snow);
+  }
+}
+
+
+/* ROSE PETALS GENERATOR */
+
+function createPetals() {
+  const layer = $("petalLayer");
+
+  for (let i = 0; i < 13; i++) {
+    const petal = document.createElement("span");
+
+    petal.className = "petal";
+    petal.textContent = "✿";
+
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.fontSize = (9 + Math.random() * 9) + "px";
+    petal.style.animationDuration = (14 + Math.random() * 14) + "s";
+    petal.style.animationDelay = (Math.random() * -20) + "s";
+
+    layer.appendChild(petal);
+  }
+}
+
+
+createSnow();
+createPetals();
