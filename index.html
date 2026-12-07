@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07152c">
+  <meta name="theme-color" content="#07172d">
 
-  <title>عهد | أثر لا ينتهي</title>
+  <title>عهد الصداقة | أثر يبقى</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Marhey:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Marhey:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
@@ -19,478 +18,239 @@
 
 <body>
 
-  <div class="night-background"></div>
-  <div class="night-shade"></div>
+  <div class="background"></div>
+  <div class="background-overlay"></div>
 
-  <div class="stars" id="stars"></div>
-  <div class="snow" id="snow"></div>
-  <div class="light-glow"></div>
+  <main class="container">
 
-  <main class="app">
+    <!-- إدخال البيانات -->
+    <section class="form-screen" id="formScreen">
 
-    <!-- شاشة الدخول -->
-    <section class="screen active" id="loginScreen">
+      <header class="site-header">
+        <div class="brand-icon">✦</div>
+        <div class="brand-name">عهد الصداقة</div>
+        <div class="brand-subtitle">ذكرى جميلة تستحق أن تبقى</div>
+      </header>
 
-      <div class="panel login-panel">
+      <div class="form-card">
 
-        <div class="logo-mark">✦</div>
+        <div class="section-label">A PROMISE TO REMEMBER</div>
 
-        <div class="top-label">A PROMISE THAT LASTS</div>
+        <h1>جدّد عهدك</h1>
 
-        <h1>عهد</h1>
-
-        <div class="gold-line"></div>
-
-        <h2>أثرٌ لا ينتهي</h2>
-
-        <p class="intro-text">
-          هناك أشخاص لا تكفي الكلمات لوصف مكانتهم،
-          وهناك ذكريات تستحق أن نحافظ عليها.
+        <p class="intro">
+          بعض العلاقات تستحق كلمة وفاء،
+          وبعض الذكريات تستحق أن نوثقها.
           <br>
-          هنا تبدأ حكاية عهد جديد.
+          ابدأ بتسجيل بيانات عهد الصداقة.
         </p>
 
-        <div class="input-group">
-          <label for="visitorName">ما الاسم الذي تحب أن نناديك به؟</label>
-
+        <div class="form-group">
+          <label for="friendName">اسمك</label>
           <input
             type="text"
-            id="visitorName"
-            placeholder="اكتب اسمك هنا..."
-            maxlength="50"
+            id="friendName"
+            placeholder="اكتب اسمك..."
+            maxlength="70"
             autocomplete="name"
           >
+          <small>اكتب اسمك كما تحب أن يظهر في الوثيقة.</small>
         </div>
 
-        <button class="primary-btn" id="enterBtn">
-          ادخل إلى حكاية العهد
-          <span>✦</span>
-        </button>
-
-        <div class="bottom-caption">
-          الصداقة أثر... والوفاء اختيار.
+        <div class="form-group">
+          <label>صاحب العهد الأول</label>
+          <input type="text" value="مؤمن هشام القصاص" readonly>
         </div>
 
-      </div>
+        <div class="form-row">
 
-    </section>
-
-
-    <!-- الترحيب -->
-    <section class="screen" id="welcomeScreen">
-
-      <div class="panel welcome-panel">
-
-        <div class="decorative-stars">✧　✦　✧</div>
-
-        <div class="eyebrow">أهلًا بك في مساحة الوفاء</div>
-
-        <h2>
-          أهلًا <span id="welcomeName"></span>
-        </h2>
-
-        <p class="welcome-text" id="welcomeText"></p>
-
-        <div class="highlight-quote">
-          "ليست قيمة الأشخاص في عدد الأيام التي قضيناها معهم،
-          بل في الأثر الذي تركوه في قلوبنا."
-        </div>
-
-        <div class="welcome-footer">
-          <span>❄</span>
-          <span>حكاية تستحق أن تبدأ</span>
-          <span>❄</span>
-        </div>
-
-        <button class="primary-btn" id="beginBtn">
-          لنبدأ تجديد العهد
-          <span>♡</span>
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- بيانات العهد -->
-    <section class="screen" id="detailsScreen">
-
-      <div class="panel details-panel">
-
-        <div class="step-number">01 / 03</div>
-
-        <div class="eyebrow">الخطوة الأولى</div>
-
-        <h2>بيانات العهد</h2>
-
-        <p class="section-description">
-          خلينا نوثق بداية عهد جديد بين شخصين اختارا أن يحافظا
-          على الود والاحترام والذكريات الجميلة.
-        </p>
-
-        <div class="form-grid">
-
-          <div class="input-group">
-            <label>صاحب العهد الأول</label>
-            <input value="مؤمن هشام القصاص" readonly>
-            <small>صاحب مبادرة تجديد العهد.</small>
-          </div>
-
-          <div class="input-group">
-            <label for="friendName">صاحب العهد الثاني</label>
-            <input
-              id="friendName"
-              type="text"
-              placeholder="اسم الطرف الثاني..."
-              maxlength="50"
-            >
-            <small>اكتب الاسم الذي سيظهر في الوثيقة.</small>
-          </div>
-
-          <div class="input-group">
+          <div class="form-group">
             <label for="agreementDate">تاريخ تحرير العهد</label>
             <input type="date" id="agreementDate">
-            <small>تاريخ توثيق العهد وتجديده.</small>
           </div>
 
-          <div class="input-group">
-            <label for="startDate">تاريخ بداية العهد</label>
+          <div class="form-group">
+            <label for="startDate">بداية العهد</label>
             <input type="date" id="startDate">
-            <small>اليوم الذي يبدأ منه هذا التجديد.</small>
-          </div>
-
-          <div class="input-group full">
-            <label for="duration">مدة العهد</label>
-
-            <select id="duration">
-              <option value="1">سنة واحدة</option>
-              <option value="2">سنتان</option>
-              <option value="3">ثلاث سنوات</option>
-              <option value="5">خمس سنوات</option>
-              <option value="10">عشر سنوات</option>
-              <option value="life">عهد مفتوح</option>
-            </select>
-
-            <small>اختر المدة التي ترغب في توثيقها.</small>
           </div>
 
         </div>
 
-        <div class="info-box">
-          <span>✦</span>
-          العهد هنا متبادل؛ لكل طرف حقه في الاحترام والتقدير،
-          ولا يُلزم أي طرف بما لا يرغب فيه.
+        <div class="form-group">
+          <label for="duration">مدة تجديد العهد</label>
+
+          <select id="duration">
+            <option value="1">سنة واحدة</option>
+            <option value="2">سنتان</option>
+            <option value="3">ثلاث سنوات</option>
+            <option value="5">خمس سنوات</option>
+            <option value="10">عشر سنوات</option>
+            <option value="life">عهد مفتوح</option>
+          </select>
         </div>
 
-        <button class="primary-btn" id="detailsNext">
-          متابعة إلى نص العهد
-          <span>→</span>
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- بنود العهد -->
-    <section class="screen" id="termsScreen">
-
-      <div class="panel terms-panel">
-
-        <div class="step-number">02 / 03</div>
-
-        <div class="eyebrow">كلمة نتفق عليها</div>
-
-        <h2>ميثاق الصداقة</h2>
-
-        <p class="section-description">
-          قبل أن نضع بصمتنا على الوثيقة، نقرأ معًا الكلمات
-          التي نريد أن يكون هذا العهد قائمًا عليها.
-        </p>
-
-        <div class="terms-list">
-
-          <div class="term-item">
-            <span class="term-icon">01</span>
-            <div>
-              <h3>الاحترام المتبادل</h3>
-              <p>أن يحترم كل طرف الآخر في حضوره وغيابه، وأن يقدّر اختلافه.</p>
-            </div>
-          </div>
-
-          <div class="term-item">
-            <span class="term-icon">02</span>
-            <div>
-              <h3>الصدق والوضوح</h3>
-              <p>أن تكون الكلمة صادقة، وأن يكون الحوار قائمًا على التفاهم.</p>
-            </div>
-          </div>
-
-          <div class="term-item">
-            <span class="term-icon">03</span>
-            <div>
-              <h3>حفظ الذكريات</h3>
-              <p>أن نقدّر اللحظات الجميلة، ونحافظ على الذكريات الطيبة.</p>
-            </div>
-          </div>
-
-          <div class="term-item">
-            <span class="term-icon">04</span>
-            <div>
-              <h3>التقدير والوفاء</h3>
-              <p>أن يكون الود حاضرًا، وأن نحرص على الخير لبعضنا البعض.</p>
-            </div>
-          </div>
-
-          <div class="term-item">
-            <span class="term-icon">05</span>
-            <div>
-              <h3>حرية الاختيار</h3>
-              <p>أن يظل العهد قائمًا على الرضا والاحترام، دون ضغط أو إجبار.</p>
-            </div>
-          </div>
-
+        <div class="note">
+          ✦ عهد قائم على الود والاحترام والتقدير المتبادل.
         </div>
 
-        <label class="agree-label">
-          <input type="checkbox" id="agreeCheckbox">
-          <span class="custom-check"></span>
-          أوافق على هذا العهد، وأختار أن تكون علاقتنا قائمة على
-          الود والاحترام والتقدير المتبادل.
-        </label>
-
-        <button class="primary-btn" id="approveBtn">
-          أوافق وأكمل العهد
-          <span>♡</span>
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- الرسالة الشخصية -->
-    <section class="screen" id="letterScreen">
-
-      <div class="panel letter-panel">
-
-        <div class="step-number">03 / 03</div>
-
-        <div class="eyebrow">رسالة خاصة لك</div>
-
-        <div class="letter-decoration">✦ ❄ ✦</div>
-
-        <h2 id="letterTitle">رسالة من القلب</h2>
-
-        <div class="letter-content" id="letterContent"></div>
-
-        <div class="letter-signature">
-          <span>بكل الود والتقدير</span>
-          <strong>مؤمن هشام القصاص</strong>
-        </div>
-
-        <button class="primary-btn" id="letterNext">
-          ننتقل إلى توثيق العهد
-          <span>✧</span>
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- البصمة والوثيقة -->
-    <section class="screen" id="fingerprintScreen">
-
-      <div class="panel fingerprint-panel">
-
-        <div class="eyebrow">آخر خطوة قبل توثيق الذكرى</div>
-
-        <h2>اترك بصمتك</h2>
-
-        <p class="section-description">
-          لكل حكاية بصمة تميزها، وهنا تقدر تترك بصمتك بنفسك
-          لتظهر داخل وثيقة العهد.
-        </p>
-
-        <div class="fingerprint-area">
-
-          <div class="fingerprint-heading">
-            <span>✦</span>
-            ارسم بصمتك هنا
-            <span>✦</span>
-          </div>
-
-          <canvas id="fingerprintCanvas" width="650" height="240"></canvas>
-
-          <button class="clear-btn" id="clearFingerprint">
-            مسح وإعادة الرسم
-          </button>
-
-        </div>
-
-        <div class="info-box">
-          بصمتك رمز لمشاركتك في هذه الذكرى، وليست وسيلة للتحقق من الهوية.
-        </div>
-
-        <button class="primary-btn" id="finishBtn">
-          إصدار وثيقة العهد
+        <button class="main-button" id="createBtn">
+          إنشاء وثيقة العهد
           <span>✦</span>
         </button>
 
+        <div class="form-footer">
+          الصداقة أثر جميل... والوفاء اختيار.
+        </div>
+
       </div>
 
     </section>
 
 
-    <!-- الشهادة -->
-    <section class="screen certificate-screen" id="certificateScreen">
+    <!-- الوثيقة -->
+    <section class="result-screen hidden" id="resultScreen">
 
-      <div class="certificate-toolbar">
-
-        <div class="toolbar-title">
-          <span>✦</span>
-          وثيقة العهد
+      <div class="result-heading">
+        <div>
+          <span class="section-label">YOUR FRIENDSHIP AGREEMENT</span>
+          <h2>وثيقة العهد</h2>
         </div>
 
-        <div class="toolbar-buttons">
-          <button id="saveBtn">حفظ PNG</button>
-          <button id="printBtn">طباعة A4</button>
-        </div>
-
+        <button class="edit-button" id="editBtn">تعديل البيانات</button>
       </div>
 
-
-      <div class="certificate-scroll">
+      <div class="certificate-wrap">
 
         <article class="certificate" id="certificate">
 
-          <div class="certificate-bg"></div>
-          <div class="certificate-overlay"></div>
-
-          <div class="certificate-frame"></div>
+          <div class="certificate-background"></div>
+          <div class="certificate-shade"></div>
+          <div class="certificate-border"></div>
 
           <div class="certificate-content">
 
-            <div class="cert-top">
-              <span>وثيقة عهد</span>
+            <div class="certificate-header">
+              <span>وثيقة عهد الصداقة</span>
               <span>أثر لا ينتهي</span>
             </div>
 
-            <div class="cert-symbol">✦ ❄ ✦</div>
+            <div class="ornament">✦ ❄ ✦</div>
 
-            <p class="cert-kicker">بسم الود والوفاء</p>
+            <div class="certificate-kicker">بسم الود والوفاء</div>
 
             <h1>عهد الصداقة</h1>
 
-            <div class="cert-subtitle">
-              وثيقة تجديد عهد وتقدير متبادل
+            <div class="certificate-subtitle">
+              تجديد عهد وتقدير متبادل
             </div>
 
-            <div class="cert-intro">
-              نحن الموقعين أدناه:
-            </div>
+            <p class="certificate-intro">
+              بكل الود والتقدير، يجدد كل من:
+            </p>
 
-            <div class="cert-names">
+            <div class="names-row">
 
-              <div class="cert-person">
+              <div class="person">
                 <span>الطرف الأول</span>
                 <strong>مؤمن هشام القصاص</strong>
               </div>
 
-              <div class="cert-ampersand">✦</div>
+              <div class="between">✦</div>
 
-              <div class="cert-person">
+              <div class="person">
                 <span>الطرف الثاني</span>
-                <strong id="certFriendName">اسم الصديق</strong>
+                <strong id="certificateName">الاسم</strong>
               </div>
 
             </div>
 
-            <div class="cert-divider"></div>
+            <div class="divider"></div>
 
-            <p class="cert-main-text" id="certMainText"></p>
+            <p class="certificate-message" id="certificateMessage"></p>
 
-            <div class="cert-quote">
-              "الأثر الجميل لا يُقاس بطول الوقت، بل بصدق ما نتركه في حياة الآخرين."
+            <div class="quote">
+              «بعض الأشخاص يمرّون في حياتنا، لكن أثرهم الجميل يبقى.»
             </div>
 
-            <div class="cert-dates">
+            <div class="date-row">
 
-              <div>
+              <div class="date-box">
                 <span>تاريخ التحرير</span>
-                <strong id="certAgreementDate">—</strong>
+                <strong id="outputAgreementDate"></strong>
               </div>
 
-              <div>
+              <div class="date-box">
                 <span>بداية العهد</span>
-                <strong id="certStartDate">—</strong>
+                <strong id="outputStartDate"></strong>
               </div>
 
-              <div>
+              <div class="date-box">
+                <span>مدة التجديد</span>
+                <strong id="outputDuration"></strong>
+              </div>
+
+              <div class="date-box">
                 <span>نهاية التجديد</span>
-                <strong id="certEndDate">—</strong>
+                <strong id="outputEndDate"></strong>
               </div>
 
             </div>
 
-            <div class="cert-commitment">
-              <strong>ميثاقنا:</strong>
-              الود والاحترام والصدق والتقدير المتبادل،
-              وأن تبقى الذكريات الجميلة موضع امتنان.
+            <div class="certificate-promise">
+              عهدنا أن يبقى الود حاضرًا، والاحترام متبادلًا،
+              وأن نتمنى الخير لبعضنا دائمًا.
             </div>
 
-            <div class="cert-signatures">
+            <div class="signature-row">
 
-              <div class="cert-sign">
+              <div class="signature">
                 <span>الطرف الأول</span>
                 <strong>مؤمن هشام القصاص</strong>
-                <div class="sign-line"></div>
+                <div class="signature-line"></div>
               </div>
 
-              <div class="cert-sign">
-                <span>بصمة الطرف الثاني</span>
-                <canvas id="certFingerprint" width="325" height="120"></canvas>
-                <div class="sign-line"></div>
+              <div class="signature">
+                <span>الطرف الثاني</span>
+                <strong id="signatureName"></strong>
+                <div class="signature-line"></div>
               </div>
 
             </div>
 
-            <div class="cert-footer">
-              <span>صُنعت هذه الوثيقة لتبقى ذكرى</span>
+            <div class="certificate-footer">
+              <span>ذكرى تُحفظ بالقلب</span>
               <span>✦ ❄ ✦</span>
-              <span>عهدٌ من الود والتقدير</span>
+              <span>عهد من الود والتقدير</span>
             </div>
 
           </div>
-
         </article>
 
       </div>
 
-      <div class="certificate-end">
+      <div class="actions">
 
-        <h2>وهكذا أصبحت للذكرى بصمة.</h2>
+        <button class="action-button download-button" id="downloadBtn">
+          ↓ حفظ الوثيقة صورة
+        </button>
 
-        <p>
-          احتفظ بالوثيقة، وارجع إليها كلما أردت تذكّر هذه اللحظة الجميلة.
-        </p>
-
-        <button class="primary-btn" id="restartBtn">
-          إنشاء عهد جديد
-          <span>✦</span>
+        <button class="action-button whatsapp-button" id="whatsappBtn">
+          مشاركة عبر واتساب
         </button>
 
       </div>
 
+      <p class="share-note">
+        احفظ الوثيقة على جهازك، أو شاركها عبر واتساب.
+      </p>
+
     </section>
 
   </main>
-
 
   <div class="toast" id="toast"></div>
 
   <script src="script.js"></script>
 
 </body>
-  </html>
+</html>
